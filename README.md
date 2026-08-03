@@ -1,4 +1,4 @@
-#                   DailyMe
+# DailyMe
 
 > .
 
@@ -27,13 +27,10 @@ DailyMe aims to provide a simple tool to:
 
 The first version will include the following features:
 
-## Task Management
-
-## Statistics
-
-## Goals
-
-## Calendar
+- Task Management
+- Statistics
+- Goals
+- Calendar
 
 ---
 
@@ -57,7 +54,7 @@ The following features will be added in future versions:
 - Java
 - JavaFX
 - Maven
-- SQLite
+- MySQL
 - CSS (JavaFX)
 
 ---
