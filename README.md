@@ -1,14 +1,17 @@
-# DailyMe
+<h1 align="center">DailyMe</h1>
 
-> .
+> Order day by day.
+
+<p align="center">
+  <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue.svg">
+  <img alt="Postgres" src="https://img.shields.io/badge/database-MySQL-336791.svg">
+</p>
 
 ## What this is
 
 **DailyMe** is an executable application developed in **Java** whose purpose is to help users organize their daily lives by tracking tasks, goals, and important events.
 
 The application allows users to record daily activities, keep track of their completion percentage, and generate monthly and yearly progress statistics, helping them maintain habits and achieve their goals in an organized way.
-
----
 
 ## What problem does it solve?
 
@@ -21,8 +24,6 @@ DailyMe aims to provide a simple tool to:
 - Stay motivated through statistics and completion streaks.
 - Plan future goals and events using a calendar.
 
----
-
 # Version 1.0
 
 The first version will include the following features:
@@ -31,8 +32,6 @@ The first version will include the following features:
 - Statistics
 - Goals
 - Calendar
-
----
 
 # Future Features
 
@@ -47,8 +46,6 @@ The following features will be added in future versions:
 - Application settings.
 - Interface customization.
 
----
-
 # Technologies
 
 - Java
@@ -57,8 +54,6 @@ The following features will be added in future versions:
 - MySQL
 - CSS (JavaFX)
 
----
-
 # License
 
-This project is distributed under the **MIT** License.
+This project is distributed under the [MIT](./LICENSE). License.

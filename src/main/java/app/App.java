@@ -25,9 +25,7 @@ public class App extends Application {
         root.getStyleClass().add("root-pane");
 
         Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
-        scene.getStylesheets().add(
-                getClass().getResource("/css/app.css").toExternalForm()
-        );
+        scene.getStylesheets().add(getClass().getResource("/css/app.css").toExternalForm());
 
         primaryStage.setTitle(APP_TITLE);
         primaryStage.setScene(scene);
