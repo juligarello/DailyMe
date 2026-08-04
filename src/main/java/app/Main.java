@@ -9,7 +9,6 @@ package app;
  * JavaFX y la clase main ya hereda de Application.
  */
 public class Main {
-
     public static void main(String[] args) {
         App.main(args);
     }

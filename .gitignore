@@ -11,6 +11,7 @@ target/
 
 # Credenciales locales
 src/main/resources/config/db.properties.local
+src/main/resources/config/db.properties
 
 # Sistema operativo
 .DS_Store
