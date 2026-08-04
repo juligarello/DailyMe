@@ -1,2 +1,6 @@
-app\Main.class
+core\model\Milestone.class
+core\model\Task.class
+core\model\TaskCompletionLog.class
 app\App.class
+app\Main.class
+core\model\Goal.class
