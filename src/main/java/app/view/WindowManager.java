@@ -1,12 +1,15 @@
 package app.view;
 
+import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.ReadOnlyBooleanProperty;
+import javafx.beans.property.SimpleBooleanProperty;
 import javafx.geometry.Rectangle2D;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 
 public final class WindowManager {
 
-    private static boolean maximized;
+    private static final BooleanProperty maximized = new SimpleBooleanProperty(false);
     private static double baseX;
     private static double baseY;
     private static double baseWidth;
@@ -15,11 +18,15 @@ public final class WindowManager {
     private WindowManager() {}
 
     public static boolean isMaximized() {
+        return maximized.get();
+    }
+
+    public static ReadOnlyBooleanProperty maximizedProperty() {
         return maximized;
     }
 
     public static void toggleMaximize(Stage stage) {
-        if(!maximized) {
+        if(!isMaximized()) {
             baseX = stage.getX();
             baseY = stage.getY();
             baseWidth = stage.getWidth();
@@ -37,6 +44,6 @@ public final class WindowManager {
             stage.setHeight(baseHeight);
         }
 
-        maximized = !maximized;
+        maximized.set(!maximized.get());
     }
 }

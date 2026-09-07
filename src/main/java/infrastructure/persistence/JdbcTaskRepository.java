@@ -129,7 +129,6 @@ public class JdbcTaskRepository implements TaskRepository {
         }
     }
 
-    /** Pequeña interfaz funcional para no repetir el try/catch de bindeo en cada query. */
     @FunctionalInterface
     private interface SqlBinder {
         void bind(PreparedStatement stmt) throws SQLException;

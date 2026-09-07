@@ -4,7 +4,7 @@
 
 <p align="center">
   <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue.svg">
-  <img alt="Postgres" src="https://img.shields.io/badge/database-MySQL-336791.svg">
+  <img alt="MySQL" src="https://img.shields.io/badge/database-MySQL-336791.svg">
 </p>
 
 ## What this is
@@ -40,7 +40,7 @@ The following features will be added in future versions:
 - Categories to organize tasks.
 - Reminder system.
 - Advanced statistics.
-- Dark mode.
+- Ligth mode.
 - Data export.
 - Personal notes.
 - Application settings.

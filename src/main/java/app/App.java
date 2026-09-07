@@ -11,8 +11,8 @@ import javafx.stage.StageStyle;
 
 
 /**
- * Clase raíz de JavaFX. Construye la ventana principal (Stage)
- * y la pantalla de inicio de DailyMe.
+ * Clase raíz de JavaFX. Construye la ventana principal
+ * y la pantalla de inicio de DailyMe
  */
 public class App extends Application {
 

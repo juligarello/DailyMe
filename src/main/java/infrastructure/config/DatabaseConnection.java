@@ -7,6 +7,9 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
+/**
+ * Arma la conexión JDBC
+ */
 public final class DatabaseConnection {
 
     private static final String CONFIG_FILE = "/config/db.properties.local";

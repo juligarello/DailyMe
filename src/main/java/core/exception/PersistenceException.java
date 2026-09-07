@@ -1,8 +1,7 @@
 package core.exception;
 
 /**
- * Envuelve cualquier error técnico de persistencia (SQLException, error de conexión, etc.) 
- * en una excepción unchecked propia del dominio.
+ * Excepciones para cualquier error técnico de persistencia (SQLException, error de conexión, etc.)
  */
 public class PersistenceException extends RuntimeException {
 

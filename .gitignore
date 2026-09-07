@@ -2,12 +2,11 @@
 target/
 
 # IDEs
-.idea/
-*.iml
 .vscode/
+.settings/
+*.iml
 .classpath
 .project
-.settings/
 
 # Credenciales locales
 src/main/resources/config/db.properties.local
