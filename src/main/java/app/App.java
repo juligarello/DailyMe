@@ -1,5 +1,6 @@
 package app;
 
+import app.dev.CssWatcher;
 import app.view.MainView;
 import java.util.Objects;
 import javafx.application.Application;
@@ -31,6 +32,9 @@ public class App extends Application {
 
         stage.setScene(scene);
         stage.show();
+
+        // Utilizado para motivos de desarrollo
+        CssWatcher.attachIfAvailable(scene, "css/app.css");
     }
 
     private void loadIcons(Stage stage) {

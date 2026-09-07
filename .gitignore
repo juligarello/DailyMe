@@ -8,6 +8,9 @@ target/
 .classpath
 .project
 
+# Desarrollo de la app
+dev/
+
 # Credenciales locales
 src/main/resources/config/db.properties.local
 src/main/resources/config/db.properties
