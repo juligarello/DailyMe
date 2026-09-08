@@ -1,7 +1,9 @@
 package app.view;
 
-import app.view.components.Sidebar;
-import app.view.components.TitleBar;
+import app.view.components.Titlebar;
+import app.view.components.calendar.CalendarView;
+import app.view.components.sidebar.Sidebar;
+
 import javafx.css.PseudoClass;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
@@ -14,20 +16,25 @@ import javafx.stage.Stage;
 public class MainView {
 
     private static final PseudoClass MAXIMIZED = PseudoClass.getPseudoClass("maximized");
+
     private final BorderPane root;
+    private final BorderPane content;
     private final Label contentLabel;
+
+    private final CalendarView calendar;
 
     public MainView(Stage stage) {
         root = new BorderPane();
         root.getStyleClass().add("app-frame");
-        root.setTop(new TitleBar(stage));
+        root.setTop(new Titlebar(stage));
 
-        WindowManager.maximizedProperty().addListener((obs, wasMaximized, isMaximized) -> root.pseudoClassStateChanged(MAXIMIZED, isMaximized));
+        MainWindow.maximizedProperty().addListener((obs, wasMaximized, isMaximized) -> root.pseudoClassStateChanged(MAXIMIZED, isMaximized));
 
         contentLabel = new Label();
         contentLabel.getStyleClass().add("app-content-text");
+        content = new BorderPane(contentLabel);
 
-        BorderPane content = new BorderPane(contentLabel);
+        calendar = new CalendarView();
 
         Sidebar sidebar = new Sidebar(this::navigateTo);
         root.setLeft(sidebar);
@@ -41,17 +48,18 @@ public class MainView {
     }
 
     private void navigateTo(String sectionId) {
-        contentLabel.setText(sectionLabel(sectionId));
+        switch(sectionId) {
+            case "calendar" -> content.setCenter(calendar);
+            case "home" -> setLabelContent("0");
+            case "stat" -> setLabelContent("2");
+            case "task" -> setLabelContent("3");
+            case "settings" -> setLabelContent("9");
+            default -> setLabelContent(sectionId);
+        }
     }
 
-    private String sectionLabel(String sectionId) {
-        return switch(sectionId) {
-            case "home" -> "0";
-            case "calendar" -> "1";
-            case "stat" -> "2";
-            case "task" -> "3";
-            case "settings" -> "9";
-            default -> sectionId;
-        };
+    private void setLabelContent(String text) {
+        contentLabel.setText(text);
+        content.setCenter(contentLabel);
     }
 }

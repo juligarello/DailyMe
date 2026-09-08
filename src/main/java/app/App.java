@@ -2,6 +2,7 @@ package app;
 
 import app.dev.CssWatcher;
 import app.view.MainView;
+
 import java.util.Objects;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -23,6 +24,10 @@ public class App extends Application {
         "/fonts/MonaSans-Medium.ttf",
         "/fonts/MonaSans-SemiBold.ttf"
     };
+    private static final String[] STYLESHEETS = {
+        "css/app.css",
+        "css/calendar.css"
+    };
 
     @Override
     public void start(Stage stage) {
@@ -40,7 +45,10 @@ public class App extends Application {
         stage.show();
 
         // Utilizado para motivos de desarrollo
-        CssWatcher.attachIfAvailable(scene, "css/app.css");
+        for(String stylesheet : STYLESHEETS) {
+            scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/" + stylesheet)).toExternalForm());
+        }
+        CssWatcher.attachIfAvailable(scene, STYLESHEETS);
     }
 
     private void loadFonts() {

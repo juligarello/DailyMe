@@ -31,9 +31,11 @@ DailyMe aims to provide a simple tool to:
 
 ---
 
-# Version 1.0
+# Preview
 
-The first version will include the following features:
+In progress.
+
+# Version 1.13
 
 - Task Management
 - Statistics
@@ -55,14 +57,10 @@ The following features will be added in future versions:
 
 ---
 
-## Preview
-
-In progress.
-
 ## License
 
 This project is distributed under the [MIT](./LICENSE) License.
 
 ## Third-party assets
 
-- **Mona Sans** font, licensed under the [SIL Open Font License 1.1](src/main/resources/fonts/MonaSans-OFL.txt).
+- **Mona Sans** font, licensed under the [SIL Open Font License 1.1](src/main/resources/fonts/MonaSans-OFL.md).

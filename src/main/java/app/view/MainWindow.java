@@ -7,7 +7,7 @@ import javafx.geometry.Rectangle2D;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 
-public final class WindowManager {
+public final class MainWindow {
 
     private static final BooleanProperty maximized = new SimpleBooleanProperty(false);
     private static double baseX;
@@ -15,7 +15,7 @@ public final class WindowManager {
     private static double baseWidth;
     private static double baseHeight;
 
-    private WindowManager() {}
+    private MainWindow() {}
 
     public static boolean isMaximized() {
         return maximized.get();

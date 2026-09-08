@@ -1,6 +1,8 @@
 package app.view.components;
 
-import app.view.WindowManager;
+import app.view.MainWindow;
+import app.view.components.window.WindowControls;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
@@ -12,12 +14,12 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 
-public class TitleBar extends HBox {
+public class Titlebar extends HBox {
 
     private double dragX;
     private double dragY;
 
-    public TitleBar(Stage stage) {
+    public Titlebar(Stage stage) {
         Region spacer = new Region();
         HBox left = createTitle();
         WindowControls controls = new WindowControls(stage);
@@ -41,7 +43,7 @@ public class TitleBar extends HBox {
         });
 
         addEventHandler(MouseEvent.MOUSE_DRAGGED, e -> {
-            if(!WindowManager.isMaximized()) {
+            if(!MainWindow.isMaximized()) {
                 stage.setX(e.getScreenX() - dragX);
                 stage.setY(e.getScreenY() - dragY);
             }
@@ -51,7 +53,7 @@ public class TitleBar extends HBox {
     private void enableDoubleClickMaximize(Stage stage) {
         setOnMouseClicked(e -> {
             if(e.getClickCount() == 2) {
-                WindowManager.toggleMaximize(stage);
+                MainWindow.toggleMaximize(stage);
             }
         });
     }

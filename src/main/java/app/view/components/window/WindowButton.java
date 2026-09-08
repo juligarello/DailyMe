@@ -1,4 +1,4 @@
-package app.view.components;
+package app.view.components.window;
 
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;

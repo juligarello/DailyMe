@@ -24,10 +24,10 @@
 }
 
 .bar-button {
-    -fx-cursor: hand;
     -fx-text-fill: white;
     -fx-background-color: transparent;
     -fx-font-size: 16px;
+    -fx-cursor: hand;
     -fx-min-width: 40px;
     -fx-min-height: 40px;
     -fx-max-width: 40px;
@@ -85,6 +85,5 @@
 
 .app-content-text {
     -fx-text-fill: white;
-    -fx-font-family: "Mona Sans";
-    -fx-font-size: 16px;
+    -fx-font-size: 40px;
 }

@@ -1,0 +1,97 @@
+.calendar-view {
+    -fx-padding: 25;
+}
+
+.calendar-header {
+    -fx-padding: 0 0 20 0;
+}
+
+.calendar-nav-button {
+    -fx-text-fill: white;
+    -fx-font-family: "Mona Sans SemiBold";
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+    -fx-background-color: transparent;
+    -fx-background-radius: 20;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-max-width: 80px;
+    -fx-max-height: 80px;
+}
+
+.calendar-nav-button:hover {
+    -fx-background-color: #16161d;
+}
+
+.calendar-month-label {
+    -fx-text-fill: white;
+    -fx-font-family: "Mona Sans SemiBold";
+    -fx-font-size: 24px;
+}
+
+.calendar-year-label {
+    -fx-text-fill: white;
+    -fx-font-family: "Mona Sans SemiBold";
+    -fx-font-size: 24px;
+    -fx-padding: 0 16 0 16;
+}
+
+.calendar-day-number {
+    -fx-text-fill: white;
+    -fx-font-family: "Mona Sans Medium";
+    -fx-font-size: 16px;
+}
+
+.calendar-day-cell {
+    -fx-cursor: hand;
+    -fx-padding: 8;
+    -fx-background-color: #16161d;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-min-height: 64;
+    -fx-max-height: 128;
+    -fx-spacing: 4;
+}
+
+.calendar-day-month {
+    -fx-text-fill: #999999;
+    -fx-font-family: "Mona Sans Medium";
+    -fx-font-size: 16px;
+}
+
+.calendar-day-weekday {
+    -fx-text-fill: #999999;
+    -fx-font-family: "Mona Sans Medium";
+    -fx-font-size: 16px;
+}
+
+.calendar-week-title {
+    -fx-text-fill: #999999;
+    -fx-font-family: "Mona Sans Medium";
+    -fx-font-size: 16px;
+    -fx-padding: 0 0 4 0;
+}
+
+.calendar-week-panel {
+    -fx-padding: 32 0 32 24;
+    -fx-border-color: transparent transparent transparent white;
+    -fx-border-width: 0 0 0 1;
+    -fx-min-width: 200;
+    -fx-min-height: 600px;
+    -fx-max-width: 200;
+    -fx-max-height: 850px;
+    -fx-spacing: 8;
+}
+
+.calendar-day-cell-outside {
+    -fx-opacity: 0.25;
+}
+
+.calendar-day-cell-today {
+    -fx-border-color: #ffb429d0;
+    -fx-border-width: 3;
+}
+
+.calendar-day-cell-selected {
+    -fx-background-color: #232330;
+}
