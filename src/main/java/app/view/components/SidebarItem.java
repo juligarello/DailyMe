@@ -58,6 +58,7 @@ public class SidebarItem extends HBox {
         imageView.setFitWidth(size);
         imageView.setFitHeight(size);
         imageView.setPreserveRatio(true);
+
         return imageView;
     }
 }

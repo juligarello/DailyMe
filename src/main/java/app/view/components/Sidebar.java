@@ -11,7 +11,6 @@ import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.control.Button;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
@@ -22,17 +21,17 @@ import javafx.util.Duration;
  */
 public class Sidebar extends VBox {
 
-    private static final double COLLAPSED_WIDTH = 60;
-    private static final double EXPANDED_WIDTH = 220;
-    private static final Duration ANIMATION_DURATION = Duration.millis(180);
+    private static final double COLLAPSED_WIDTH = 75;
+    private static final double EXPANDED_WIDTH = 200;
+    private static final Duration ANIMATION_DURATION = Duration.millis(200);
 
     private final Map<String, SidebarItem> items = new LinkedHashMap<>();
     private final List<SidebarItem> collapsibleItems = new ArrayList<>();
 
     private boolean expanded = false;
     private SidebarItem selected;
-    private SidebarItem homeButton;
-    private SidebarItem settingsButton;
+    private SidebarItem homeItem;
+    private SidebarItem settingsItem;
 
     public Sidebar(Consumer<String> onSectionSelected) {
         getStyleClass().add("sidebar");
@@ -42,8 +41,9 @@ public class Sidebar extends VBox {
 
         getChildren().add(createHome("home", onSectionSelected));
         
-        addItem("calendar", "item-calendar.png", "Calendario", onSectionSelected, true);
-        addItem("stats", "item-stats.png", "Estadísticas", onSectionSelected, true);
+        addItem("calendar", "item-calendar.png", "Calendar", onSectionSelected, true);
+        addItem("stat", "item-stats.png", "Stats", onSectionSelected, true);
+        addItem("task", "item-tasks.png", "Tasks", onSectionSelected, true);
         
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
@@ -63,10 +63,12 @@ public class Sidebar extends VBox {
         });
         
         items.put(id, item);
-        collapsibleItems.add(item);
+
+        if(collapsible)
+            collapsibleItems.add(item);
         getChildren().add(item);
     }
-    
+
     private void selectItem(String id) {
         SidebarItem item = items.get(id);
         if(item == null)
@@ -77,34 +79,35 @@ public class Sidebar extends VBox {
         item.setSelected(true);
         selected = item;
     }
-    
+
     private VBox createHome(String id, Consumer<String> onSectionSelected) {
-        homeButton = new SidebarItem("item-home.png", id);
-        homeButton.getStyleClass().add("sidebar-toggle");
-        homeButton.setOnMouseClicked(e -> {
+        homeItem = new SidebarItem("item-home.png", "Home");
+        homeItem.getStyleClass().add("sidebar-anchor");
+        homeItem.setOnMouseClicked(e -> {
             toggleExpanded();
             selectItem(id);
             onSectionSelected.accept(id);
         });
 
+        items.put(id, homeItem);
 
-        VBox box = new VBox(homeButton);
+        VBox box = new VBox(homeItem);
         box.setAlignment(Pos.CENTER_LEFT);
-        box.setPadding(new Insets(6, 0, 12, 0));
+        box.setPadding(new Insets(0, 0, 12, 0));
         return box;
     }
 
     private VBox createSettings(String id, Consumer<String> onSectionSelected) {
-        settingsButton = new SidebarItem("item-settings.png", "Configuración");
-        settingsButton.getStyleClass().add("sidebar-setting");
-        settingsButton.setOnMouseClicked(e -> {
+        settingsItem = new SidebarItem("item-settings.png", "Settings");
+        settingsItem.getStyleClass().add("sidebar-anchor");
+        settingsItem.setOnMouseClicked(e -> {
             selectItem(id);
             onSectionSelected.accept(id);
         });
 
-        items.put(id, settingsButton);
+        items.put(id, settingsItem);
 
-        VBox box = new VBox(settingsButton);
+        VBox box = new VBox(settingsItem);
         box.setAlignment(Pos.CENTER_LEFT);
         box.setPadding(new Insets(0, 0, 14, 0));
         return box;
@@ -119,17 +122,17 @@ public class Sidebar extends VBox {
 
     private void toggleExpanded() {
         expanded = !expanded;
-        double targetWidth = expanded ? EXPANDED_WIDTH : COLLAPSED_WIDTH;
+        double width = expanded ? EXPANDED_WIDTH : COLLAPSED_WIDTH;
 
         if(expanded) {
             setItemsVisible(true);
             items.values().forEach(item -> item.setExpanded(true));
         }
 
-        Timeline timeline = new Timeline(new KeyFrame(ANIMATION_DURATION, 
-                                         new KeyValue(prefWidthProperty(), targetWidth),
-                                         new KeyValue(minWidthProperty(), targetWidth),
-                                         new KeyValue(maxWidthProperty(), targetWidth)));
+        Timeline timeline = new Timeline(new KeyFrame(ANIMATION_DURATION,
+            new KeyValue(prefWidthProperty(), width),
+            new KeyValue(minWidthProperty(), width),
+            new KeyValue(maxWidthProperty(), width)));
 
         if(!expanded) {
             timeline.setOnFinished(e -> {

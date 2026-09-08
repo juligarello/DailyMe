@@ -56,4 +56,8 @@ The following features will be added in future versions:
 
 # License
 
-This project is distributed under the [MIT](./LICENSE). License.
+This project is distributed under the [MIT](./LICENSE) License.
+
+## Third-party assets
+
+- **Mona Sans** font — © GitHub, licensed under the [SIL Open Font License 1.1](src/main/resources/fonts/MonaSans-OFL.txt).

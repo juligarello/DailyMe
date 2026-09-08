@@ -1,40 +1,32 @@
-.app-frame-maximized {
+.app-frame:maximized {
     -fx-background-radius: 0;
     -fx-border-width: 0;
 }
 
-.app-frame-maximized .title-bar {
-    -fx-background-radius: 0;
-}
-
-.app-frame-maximized .sidebar {
-    -fx-background-radius: 0;
-}
-
 .app-frame {
     -fx-background-color: #121218;
-    -fx-background-radius: 14px;
-    -fx-border-color: #000;
-    -fx-border-width: 1;
-    -fx-border-radius: 14;
+    -fx-background-radius: 16px;
+}
+
+.app-frame:maximized .title-bar {
+    -fx-background-radius: 0;
 }
 
 .title-bar {
     -fx-background-color: black;
-    -fx-background-radius: 14 14 0 0;
+    -fx-background-radius: 16 16 0 0;
 }
 
 .bar-text {
     -fx-text-fill: white;
-    -fx-font-family: "SF Pro Display";
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
+    -fx-font-family: "Mona Sans Medium";
+    -fx-font-size: 18px;
 }
 
 .bar-button {
+    -fx-cursor: hand;
     -fx-text-fill: white;
     -fx-background-color: transparent;
-    -fx-cursor: hand;
     -fx-font-size: 16px;
     -fx-min-width: 40px;
     -fx-min-height: 40px;
@@ -50,29 +42,15 @@
     -fx-background-color: #c00000;
 }
 
+.app-frame:maximized .sidebar {
+    -fx-background-radius: 0;
+}
+
 .sidebar {
     -fx-background-color: #000;
-    -fx-background-radius: 0 0 0 14;
+    -fx-background-radius: 0 0 0 16;
     -fx-border-color: #000;
-    -fx-border-width: 0 1 0 0;
-}
-
-.sidebar-home {
-    -fx-text-fill: white;
-    -fx-background-color: transparent;
-    -fx-font-size: 16px;
-    -fx-min-width: 60px;
-    -fx-min-height: 60px;
-
-}
-
-.sidebar-setting {
-    -fx-text-fill: white;
-    -fx-background-color: transparent;
-    -fx-cursor: hand;
-    -fx-font-size: 16px;
-    -fx-min-width: 60px;
-    -fx-min-height: 60px;
+    -fx-border-width: 1 1 0 0;
 }
 
 .sidebar-item {
@@ -85,21 +63,28 @@
     -fx-border-width: 0 0 0 15;
 }
 
+.sidebar-anchor {
+    -fx-min-width: 75px;
+    -fx-min-height: 75px;
+    -fx-border-color: #000;
+    -fx-border-width: 0 1 0 0;
+}
+
 .sidebar-icon {
-    -fx-min-width: 24px;
-    -fx-min-height: 24px;
-    -fx-max-height: 24px;
-    -fx-max-width: 24px;
+    -fx-min-width: 16px;
+    -fx-min-height: 16px;
+    -fx-max-height: 32px;
+    -fx-max-width: 32px;
 }
 
 .sidebar-label {
     -fx-text-fill: white;
-    -fx-font-family: "SF Pro Display";
+    -fx-font-family: "Mona Sans";
     -fx-font-size: 16px;
-    -fx-font-weight: bold;
 }
 
 .app-content-text {
     -fx-text-fill: white;
-    -fx-font-size: 20px;
+    -fx-font-family: "Mona Sans";
+    -fx-font-size: 16px;
 }
