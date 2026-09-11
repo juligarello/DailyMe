@@ -12,8 +12,7 @@ public class Goal {
     private LocalDate deadline;
     private LocalDateTime createdAt;
 
-    public Goal() {
-    }
+    public Goal() {}
 
     public Goal(Long id, String title, LocalDate startDate, LocalDate deadline, LocalDateTime createdAt) {
         this.id = id;

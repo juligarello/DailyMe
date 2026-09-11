@@ -21,7 +21,8 @@ public class JdbcGoalRepository implements GoalRepository {
     public Goal insert(Goal goal) {
         String sql = "INSERT INTO goal (title, start_date, deadline) VALUES (?, ?, ?)";
 
-        try(Connection conn = DatabaseConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try(Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             stmt.setString(1, goal.getTitle());
             stmt.setDate(2, Date.valueOf(goal.getStartDate()));
             stmt.setDate(3, Date.valueOf(goal.getDeadline()));
@@ -41,7 +42,8 @@ public class JdbcGoalRepository implements GoalRepository {
     public void update(Goal goal) {
         String sql = "UPDATE goal SET title = ?, start_date = ?, deadline = ? WHERE id = ?";
 
-        try(Connection conn = DatabaseConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try(Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, goal.getTitle());
             stmt.setDate(2, Date.valueOf(goal.getStartDate()));
             stmt.setDate(3, Date.valueOf(goal.getDeadline()));
@@ -55,7 +57,8 @@ public class JdbcGoalRepository implements GoalRepository {
     public void deleteById(Long id) {
         String sql = "DELETE FROM goal WHERE id = ?";
 
-        try(Connection conn = DatabaseConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try(Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setLong(1, id);
             stmt.executeUpdate();
         } catch(SQLException e) {
@@ -66,7 +69,8 @@ public class JdbcGoalRepository implements GoalRepository {
     public Optional<Goal> findById(Long id) {
         String sql = "SELECT id, title, start_date, deadline, created_at FROM goal WHERE id = ?";
 
-        try(Connection conn = DatabaseConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try(Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setLong(1, id);
 
             try(ResultSet rs = stmt.executeQuery()) {
@@ -81,7 +85,8 @@ public class JdbcGoalRepository implements GoalRepository {
         String sql = "SELECT id, title, start_date, deadline, created_at FROM goal ORDER BY deadline ASC";
 
         List<Goal> goals = new ArrayList<>();
-        try(Connection conn = DatabaseConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql); ResultSet rs = stmt.executeQuery()) {
+        try(Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql); ResultSet rs = stmt.executeQuery()) {
             while(rs.next())
                 goals.add(mapRow(rs));
 

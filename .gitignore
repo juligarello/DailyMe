@@ -4,9 +4,6 @@ target/
 # IDEs
 .vscode/
 .settings/
-*.iml
-.classpath
-.project
 
 # Desarrollo de la app
 dev/

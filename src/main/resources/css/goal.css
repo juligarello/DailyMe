@@ -1,0 +1,180 @@
+.goals-list-scroll {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-max-height: 260px;
+}
+
+.goals-list-scroll .viewport {
+    -fx-background-color: transparent;
+}
+
+.goals-panel {
+    -fx-padding: 24 0 0 0;
+    -fx-spacing: 12;
+}
+
+.goals-panel-header {
+    -fx-padding: 0 0 4 0;
+}
+
+.goals-panel-title {
+    -fx-text-fill: white;
+    -fx-font-family: "Mona Sans SemiBold";
+    -fx-font-size: 24px;
+}
+
+.goals-add-button {
+    -fx-text-fill: white;
+    -fx-font-family: "Mona Sans Medium";
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+    -fx-background-color: #16161d;
+    -fx-background-radius: 8;
+    -fx-padding: 8 14 8 14;
+}
+
+.goals-add-button:hover {
+    -fx-background-color: #4b4b4b;
+}
+
+.goals-list {
+    -fx-spacing: 8;
+}
+
+.goals-empty-label {
+    -fx-text-fill: #999999;
+    -fx-font-family: "Mona Sans Medium";
+    -fx-font-size: 16px;
+}
+
+.goals-error-label {
+    -fx-text-fill: #ff6b6b;
+    -fx-font-family: "Mona Sans Medium";
+    -fx-font-size: 16px;
+    -fx-wrap-text: true;
+}
+
+.goal-list-item {
+    -fx-padding: 12 16 12 16;
+    -fx-background-color: #16161d;
+    -fx-background-radius: 8;
+}
+
+.goal-list-item-title {
+    -fx-text-fill: white;
+    -fx-font-family: "Mona Sans Medium";
+    -fx-font-size: 16px;
+}
+
+.goal-list-item-dates {
+    -fx-text-fill: #999999;
+    -fx-font-family: "Mona Sans Medium";
+    -fx-font-size: 12px;
+}
+
+.goal-icon-button {
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+    -fx-background-color: #16161d;
+    -fx-font-size: 16px;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-background-radius: 8;
+}
+
+.goal-icon-button:hover {
+    -fx-background-color: #4b4b4b;
+}
+
+.goal-icon-button-delete:hover {
+    -fx-background-color: #c00000;
+}
+
+.goal-dialog-root {
+    -fx-background-color: #16161d;
+    -fx-background-radius: 16;
+    -fx-border-color: black;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+}
+
+.goal-dialog-title {
+    -fx-text-fill: white;
+    -fx-font-family: "Mona Sans Medium";
+    -fx-font-size: 18px;
+}
+
+.goal-section-label {
+    -fx-text-fill: white;
+    -fx-font-family: "Mona Sans Medium";
+    -fx-font-size: 18px;
+}
+
+.goal-field {
+    -fx-background-color: #232330;
+    -fx-background-radius: 8;
+    -fx-text-fill: #999999;
+    -fx-font-family: "Mona Sans";
+    -fx-font-size: 16px;
+    -fx-prompt-text-fill: #999999;
+}
+
+.goal-task-list {
+    -fx-background-color: #16161d;
+    -fx-background-radius: 8;
+    -fx-border-width: 0;
+}
+
+.goal-task-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 6 10 6 10;
+}
+
+.goal-task-checkbox {
+    -fx-text-fill: white;
+    -fx-font-family: "Mona Sans";
+    -fx-font-size: 16px;
+}
+
+.goal-error-label {
+    -fx-text-fill: #ff6b6b;
+    -fx-font-family: "Mona Sans Medium";
+    -fx-font-size: 16px;
+}
+
+.goal-primary-button {
+    -fx-font-family: "Mona Sans SemiBold";
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+    -fx-text-fill: #16161d;
+    -fx-background-color: #ffb429d0;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16 8 16;
+}
+
+.goal-primary-button:hover {
+    -fx-background-color: #ffc352;
+}
+
+.goal-secondary-button {
+    -fx-text-fill: white;
+    -fx-font-family: "Mona Sans SemiBold";
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16 8 16;
+}
+
+.goal-secondary-button:hover {
+    -fx-background-color: #232330;
+}
+
+.goal-primary-button-danger {
+    -fx-text-fill: white;
+    -fx-background-color: #ff5050;
+}
+
+.goal-primary-button-danger:hover {
+    -fx-background-color: #ff6b6b;
+}

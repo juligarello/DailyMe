@@ -38,7 +38,7 @@ public class Sidebar extends VBox {
         setMinWidth(COLLAPSED_WIDTH);
         setMaxWidth(COLLAPSED_WIDTH);
 
-        getChildren().add(createHome("home", onSectionSelected));
+        getChildren().add(buildHome("home", onSectionSelected));
         
         addItem("calendar", "item-calendar.png", "Calendar", onSectionSelected, true);
         addItem("stat", "item-stats.png", "Stats", onSectionSelected, true);
@@ -48,7 +48,7 @@ public class Sidebar extends VBox {
         VBox.setVgrow(spacer, Priority.ALWAYS);
         getChildren().add(spacer);
         
-        getChildren().add(createSettings("settings", onSectionSelected));
+        getChildren().add(buildSettings("settings", onSectionSelected));
 
         setItemsVisible(false);
     }
@@ -79,7 +79,7 @@ public class Sidebar extends VBox {
         selected = item;
     }
 
-    private VBox createHome(String id, Consumer<String> onSectionSelected) {
+    private VBox buildHome(String id, Consumer<String> onSectionSelected) {
         homeItem = new SidebarItem("item-home.png", "Home");
         homeItem.getStyleClass().add("sidebar-anchor");
         homeItem.setOnMouseClicked(e -> {
@@ -96,7 +96,7 @@ public class Sidebar extends VBox {
         return box;
     }
 
-    private VBox createSettings(String id, Consumer<String> onSectionSelected) {
+    private VBox buildSettings(String id, Consumer<String> onSectionSelected) {
         settingsItem = new SidebarItem("item-settings.png", "Settings");
         settingsItem.getStyleClass().add("sidebar-anchor");
         settingsItem.setOnMouseClicked(e -> {

@@ -15,8 +15,7 @@ public final class DatabaseConnection {
     private static final String CONFIG_FILE = "/config/db.properties.local";
     private static Properties properties;
 
-    private DatabaseConnection() {
-    }
+    private DatabaseConnection() {}
 
     public static Connection getConnection() throws SQLException {
         Properties props = loadProperties();

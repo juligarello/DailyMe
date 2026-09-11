@@ -36,18 +36,18 @@ public class MainView {
 
         calendar = new CalendarView();
 
-        Sidebar sidebar = new Sidebar(this::navigateTo);
+        Sidebar sidebar = new Sidebar(this::navegation);
         root.setLeft(sidebar);
         root.setCenter(content);
 
-        navigateTo("home");
+        navegation("home");
     }
 
     public Parent getRoot() {
         return root;
     }
 
-    private void navigateTo(String sectionId) {
+    private void navegation(String sectionId) {
         switch(sectionId) {
             case "calendar" -> content.setCenter(calendar);
             case "home" -> setLabelContent("0");

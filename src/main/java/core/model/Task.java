@@ -11,8 +11,7 @@ public class Task {
     private boolean active;
     private LocalDateTime createdAt;
 
-    public Task() {
-    }
+    public Task() {}
 
     public Task(Long id, String name, Long goalId, boolean active, LocalDateTime createdAt) {
         this.id = id;

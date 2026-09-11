@@ -18,7 +18,8 @@ public class JdbcTaskCompletionLogRepository implements TaskCompletionLogReposit
     public void markCompleted(Long taskId, LocalDate date) {
         String sql = "INSERT IGNORE INTO task_completion_log (task_id, completed_on) VALUES (?, ?)";
 
-        try(Connection conn = DatabaseConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try(Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setLong(1, taskId);
             stmt.setDate(2, Date.valueOf(date));
             stmt.executeUpdate();
@@ -30,7 +31,8 @@ public class JdbcTaskCompletionLogRepository implements TaskCompletionLogReposit
     public void unmarkCompleted(Long taskId, LocalDate date) {
         String sql = "DELETE FROM task_completion_log WHERE task_id = ? AND completed_on = ?";
 
-        try(Connection conn = DatabaseConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try(Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setLong(1, taskId);
             stmt.setDate(2, Date.valueOf(date));
             stmt.executeUpdate();
@@ -43,7 +45,8 @@ public class JdbcTaskCompletionLogRepository implements TaskCompletionLogReposit
         String sql = "SELECT completed_on FROM task_completion_log WHERE task_id = ? ORDER BY completed_on ASC";
 
         List<LocalDate> dates = new ArrayList<>();
-        try(Connection conn = DatabaseConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try(Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setLong(1, taskId);
 
             try(ResultSet rs = stmt.executeQuery()) {

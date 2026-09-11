@@ -1,13 +1,17 @@
 package app.view.components.calendar;
 
+import app.view.components.goal.GoalsPanel;
+
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.TextStyle;
 import java.util.Locale;
+import java.util.Set;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
@@ -19,7 +23,7 @@ import javafx.scene.layout.VBox;
 /**
  * Sección de calendario
  */
-public class CalendarView extends BorderPane {
+public class CalendarView extends ScrollPane {
 
     private static final Locale LOCALE = Locale.ENGLISH;
     private static final int WEEK_ROWS = 6;
@@ -33,24 +37,34 @@ public class CalendarView extends BorderPane {
     private final DayCell[][] gridCells = new DayCell[WEEK_ROWS][DAYS_PER_WEEK];
     private final DayCell[] weekCells = new DayCell[DAYS_PER_WEEK];
 
+    private Set<LocalDate> goalDeadlines = Set.of();
     private YearMonth displayedMonth;
     private LocalDate selectedDate;
 
     public CalendarView() {
-        getStyleClass().add("calendar-view");
+        getStyleClass().add("calendar-scroll");
+        setFitToWidth(true);
+        setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+
         displayedMonth = YearMonth.now();
 
-        setTop(buildHeader());
-        setCenter(buildBody());
+        BorderPane content = new BorderPane();
+        content.getStyleClass().add("calendar-view");
+        content.setTop(buildHeader());
+        content.setCenter(buildBody());
+        content.setBottom(new GoalsPanel(this::setGoalDeadlines));
+
+        setContent(content);
 
         render();
     }
 
     private Node buildHeader() {
-        Button prevMonth = navButton("‹", "Mes anterior", () -> changeMonth(-1));
-        Button nextMonth = navButton("›", "Mes siguiente", () -> changeMonth(1));
-        Button prevYear = navButton("«", "Año anterior", () -> changeYear(-1));
-        Button nextYear = navButton("»", "Año siguiente", () -> changeYear(1));
+        Button prevMonth = navegation("‹", "Mes anterior", () -> changeMonth(-1));
+        Button nextMonth = navegation("›", "Mes siguiente", () -> changeMonth(1));
+        Button prevYear = navegation("«", "Año anterior", () -> changeYear(-1));
+        Button nextYear = navegation("»", "Año siguiente", () -> changeYear(1));
 
         monthLabel.getStyleClass().add("calendar-month-label");
         yearLabel.getStyleClass().add("calendar-year-label");
@@ -116,17 +130,18 @@ public class CalendarView extends BorderPane {
         yearLabel.setText(String.valueOf(displayedMonth.getYear()));
 
         LocalDate today = LocalDate.now();
-        LocalDate firstOfMonth = displayedMonth.atDay(1);
-        LocalDate gridStart = firstOfMonth.minusDays(firstOfMonth.getDayOfWeek().getValue() - 1);
+        LocalDate firstDayMonth = displayedMonth.atDay(1);
+        LocalDate firstDayGrid = firstDayMonth.minusDays(firstDayMonth.getDayOfWeek().getValue() - 1);
 
         for(int week = 0; week < WEEK_ROWS; week++) {
             for(int dow = 0; dow < DAYS_PER_WEEK; dow++) {
-                LocalDate date = gridStart.plusDays(week * (long) DAYS_PER_WEEK + dow);
+                LocalDate date = firstDayGrid.plusDays(week * (long) DAYS_PER_WEEK + dow);
                 DayCell cell = gridCells[week][dow];
                 boolean outsideMonth = !YearMonth.from(date).equals(displayedMonth);
 
                 cell.update(date, date.equals(today), outsideMonth);
                 cell.setSelected(date.equals(selectedDate));
+                cell.setGoalDeadline(goalDeadlines.contains(date));
             }
         }
 
@@ -140,8 +155,14 @@ public class CalendarView extends BorderPane {
                 LocalDate date = monday.plusDays(i);
                 weekCells[i].update(date, date.equals(today), false);
                 weekCells[i].setSelected(date.equals(selectedDate));
+                weekCells[i].setGoalDeadline(goalDeadlines.contains(date));
             }
         }
+    }
+
+    private void setGoalDeadlines(Set<LocalDate> deadlines) {
+        this.goalDeadlines = deadlines;
+        render();
     }
 
     private void selectDate(LocalDate date) {
@@ -159,7 +180,7 @@ public class CalendarView extends BorderPane {
         render();
     }
 
-    private Button navButton(String symbol, String accessibleText, Runnable action) {
+    private Button navegation(String symbol, String accessibleText, Runnable action) {
         Button button = new Button(symbol);
         button.getStyleClass().add("calendar-nav-button");
         button.setOnAction(e -> action.run());

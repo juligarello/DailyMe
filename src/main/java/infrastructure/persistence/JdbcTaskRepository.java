@@ -20,7 +20,8 @@ public class JdbcTaskRepository implements TaskRepository {
     public Task insert(Task task) {
         String sql = "INSERT INTO task (name, goal_id, active) VALUES (?, ?, ?)";
 
-        try(Connection conn = DatabaseConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try(Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             stmt.setString(1, task.getName());
             setNullableLong(stmt, 2, task.getGoalId());
             stmt.setBoolean(3, task.isActive());
@@ -40,7 +41,8 @@ public class JdbcTaskRepository implements TaskRepository {
     public void update(Task task) {
         String sql = "UPDATE task SET name = ?, goal_id = ?, active = ? WHERE id = ?";
 
-        try(Connection conn = DatabaseConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try(Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, task.getName());
             setNullableLong(stmt, 2, task.getGoalId());
             stmt.setBoolean(3, task.isActive());
@@ -54,7 +56,8 @@ public class JdbcTaskRepository implements TaskRepository {
     public void deleteById(Long id) {
         String sql = "DELETE FROM task WHERE id = ?";
 
-        try(Connection conn = DatabaseConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try(Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setLong(1, id);
             stmt.executeUpdate();
         } catch(SQLException e) {
@@ -93,7 +96,8 @@ public class JdbcTaskRepository implements TaskRepository {
     private List<Task> runQuery(String sql, SqlBinder binder) {
         List<Task> tasks = new ArrayList<>();
 
-        try(Connection conn = DatabaseConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try(Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
             binder.bind(stmt);
 
             try(ResultSet rs = stmt.executeQuery()) {

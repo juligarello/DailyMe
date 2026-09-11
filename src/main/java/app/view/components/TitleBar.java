@@ -21,7 +21,7 @@ public class Titlebar extends HBox {
 
     public Titlebar(Stage stage) {
         Region spacer = new Region();
-        HBox left = createTitle();
+        HBox left = buildTitle();
         WindowControls controls = new WindowControls(stage);
 
         HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -33,7 +33,7 @@ public class Titlebar extends HBox {
         setPrefHeight(40);
 
         enableDrag(stage);
-        enableDoubleClickMaximize(stage);
+        enableDoubleClick(stage);
     }
 
     private void enableDrag(Stage stage) {
@@ -50,7 +50,7 @@ public class Titlebar extends HBox {
         });
     }
 
-    private void enableDoubleClickMaximize(Stage stage) {
+    private void enableDoubleClick(Stage stage) {
         setOnMouseClicked(e -> {
             if(e.getClickCount() == 2) {
                 MainWindow.toggleMaximize(stage);
@@ -58,7 +58,7 @@ public class Titlebar extends HBox {
         });
     }
 
-    private HBox createTitle() {
+    private HBox buildTitle() {
         ImageView icon = new ImageView(new Image(getClass().getResource("/images/app-icon-32.png").toExternalForm()));
 
         icon.setFitHeight(18);

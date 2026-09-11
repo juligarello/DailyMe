@@ -9,8 +9,7 @@ public class TaskCompletionLog {
     private Long taskId;
     private LocalDate completedOn;
 
-    public TaskCompletionLog() {
-    }
+    public TaskCompletionLog() {}
 
     public TaskCompletionLog(Long id, Long taskId, LocalDate completedOn) {
         this.id = id;

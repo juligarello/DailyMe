@@ -12,8 +12,7 @@ public class Milestone {
     private LocalDate eventDate;
     private LocalDateTime createdAt;
 
-    public Milestone() {
-    }
+    public Milestone() {}
 
     public Milestone(Long id, String title, String description, LocalDate eventDate, LocalDateTime createdAt) {
         this.id = id;

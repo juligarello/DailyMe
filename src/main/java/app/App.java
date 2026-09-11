@@ -26,7 +26,9 @@ public class App extends Application {
     };
     private static final String[] STYLESHEETS = {
         "css/app.css",
-        "css/calendar.css"
+        "css/calendar.css",
+        "css/goal.css",
+        "css/scroll.css"
     };
 
     @Override
@@ -39,15 +41,14 @@ public class App extends Application {
         Scene scene = new Scene(view.getRoot(), 1200, 750);
 
         scene.setFill(Color.TRANSPARENT);
-        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/css/app.css")).toExternalForm());
+        for(String stylesheet : STYLESHEETS) {
+            scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/" + stylesheet)).toExternalForm());
+        }
 
         stage.setScene(scene);
         stage.show();
 
         // Utilizado para motivos de desarrollo
-        for(String stylesheet : STYLESHEETS) {
-            scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/" + stylesheet)).toExternalForm());
-        }
         CssWatcher.attachIfAvailable(scene, STYLESHEETS);
     }
 

@@ -1,10 +1,18 @@
+.calendar-scroll {
+    -fx-background-color: transparent;
+}
+
+.calendar-scroll .viewport {
+    -fx-background-color: transparent;
+}
+
 .calendar-view {
     -fx-padding: 25;
-}
+}    
 
 .calendar-header {
     -fx-padding: 0 0 20 0;
-}
+}    
 
 .calendar-nav-button {
     -fx-text-fill: white;
@@ -13,15 +21,15 @@
     -fx-cursor: hand;
     -fx-background-color: transparent;
     -fx-background-radius: 20;
-    -fx-min-width: 40px;
-    -fx-min-height: 40px;
-    -fx-max-width: 80px;
-    -fx-max-height: 80px;
-}
+    -fx-min-width: 40;
+    -fx-min-height: 40;
+    -fx-max-width: 80;
+    -fx-max-height: 80;
+}    
 
 .calendar-nav-button:hover {
     -fx-background-color: #16161d;
-}
+}    
 
 .calendar-month-label {
     -fx-text-fill: white;
@@ -62,7 +70,7 @@
 .calendar-day-weekday {
     -fx-text-fill: #999999;
     -fx-font-family: "Mona Sans Medium";
-    -fx-font-size: 16px;
+    -fx-font-size: 12px;
 }
 
 .calendar-week-title {
@@ -73,14 +81,12 @@
 }
 
 .calendar-week-panel {
-    -fx-padding: 32 0 32 24;
+    -fx-padding: 0 0 0 24;
     -fx-border-color: transparent transparent transparent white;
     -fx-border-width: 0 0 0 1;
     -fx-min-width: 200;
-    -fx-min-height: 600px;
     -fx-max-width: 200;
-    -fx-max-height: 850px;
-    -fx-spacing: 8;
+    -fx-spacing: 4;
 }
 
 .calendar-day-cell-outside {
@@ -89,6 +95,11 @@
 
 .calendar-day-cell-today {
     -fx-border-color: #ffb429d0;
+    -fx-border-width: 3;
+}
+
+.calendar-goal-day {
+    -fx-border-color: #c00000;
     -fx-border-width: 3;
 }
 
