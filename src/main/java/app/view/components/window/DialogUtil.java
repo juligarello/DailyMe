@@ -1,13 +1,13 @@
-package app.view.components.goal;
+package app.view.components.window;
 
 import javafx.stage.Stage;
 import javafx.stage.Window;
 
-final class DialogUtil {
+public final class DialogUtil {
 
     private DialogUtil() {}
 
-    static void centerOverOwner(Stage dialog, Window owner) {
+    public static void centerOverOwner(Stage dialog, Window owner) {
         if(owner == null)
             return;
 

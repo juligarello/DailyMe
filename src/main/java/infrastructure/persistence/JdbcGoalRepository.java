@@ -1,41 +1,39 @@
 package infrastructure.persistence;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
 import core.exception.PersistenceException;
 import core.model.Goal;
 import core.repository.GoalRepository;
 import infrastructure.config.DatabaseConnection;
 
-import java.sql.Connection;
-import java.sql.Date;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
-import java.sql.Timestamp;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-
 public class JdbcGoalRepository implements GoalRepository {
 
     public Goal insert(Goal goal) {
-        String sql = "INSERT INTO goal (title, start_date, deadline) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO goal (title, start_date, deadline) VALUES (?, ?, ?) RETURNING id";
 
         try(Connection conn = DatabaseConnection.getConnection();
-            PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, goal.getTitle());
-            stmt.setDate(2, Date.valueOf(goal.getStartDate()));
-            stmt.setDate(3, Date.valueOf(goal.getDeadline()));
-            stmt.executeUpdate();
+            stmt.setString(2, goal.getStartDate().toString());
+            stmt.setString(3, goal.getDeadline().toString());
 
-            try(ResultSet keys = stmt.getGeneratedKeys()) {
+            try(ResultSet keys = stmt.executeQuery()) {
                 if(keys.next())
                     goal.setId(keys.getLong(1));
             }
 
             return goal;
         } catch(SQLException e) {
-            throw new PersistenceException("Error insertando la meta: " + goal.getTitle(), e);
+            throw new PersistenceException("Error inserting the goal: " + goal.getTitle(), e);
         }
     }
 
@@ -45,12 +43,12 @@ public class JdbcGoalRepository implements GoalRepository {
         try(Connection conn = DatabaseConnection.getConnection();
             PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, goal.getTitle());
-            stmt.setDate(2, Date.valueOf(goal.getStartDate()));
-            stmt.setDate(3, Date.valueOf(goal.getDeadline()));
+            stmt.setString(2, goal.getStartDate().toString());
+            stmt.setString(3, goal.getDeadline().toString());
             stmt.setLong(4, goal.getId());
             stmt.executeUpdate();
         } catch(SQLException e) {
-            throw new PersistenceException("Error actualizando la meta id=" + goal.getId(), e);
+            throw new PersistenceException("Error updating the goal with id=" + goal.getId(), e);
         }
     }
 
@@ -62,7 +60,7 @@ public class JdbcGoalRepository implements GoalRepository {
             stmt.setLong(1, id);
             stmt.executeUpdate();
         } catch(SQLException e) {
-            throw new PersistenceException("Error eliminando la meta id=" + id, e);
+            throw new PersistenceException("Error deleting the goal with id=" + id, e);
         }
     }
 
@@ -77,7 +75,7 @@ public class JdbcGoalRepository implements GoalRepository {
                 return rs.next() ? Optional.of(mapRow(rs)) : Optional.empty();
             }
         } catch(SQLException e) {
-            throw new PersistenceException("Error buscando la meta id=" + id, e);
+            throw new PersistenceException("Error searching for goal with id=" + id, e);
         }
     }
 
@@ -92,7 +90,7 @@ public class JdbcGoalRepository implements GoalRepository {
 
             return goals;
         } catch(SQLException e) {
-            throw new PersistenceException("Error consultando metas", e);
+            throw new PersistenceException("Error retrieving goals", e);
         }
     }
 
@@ -103,10 +101,10 @@ public class JdbcGoalRepository implements GoalRepository {
 
         goal.setId(rs.getLong("id"));
         goal.setTitle(rs.getString("title"));
-        goal.setStartDate(rs.getDate("start_date").toLocalDate());
-        goal.setDeadline(rs.getDate("deadline").toLocalDate());
-        Timestamp createdAt = rs.getTimestamp("created_at");
-        goal.setCreatedAt(createdAt != null ? createdAt.toLocalDateTime() : null);
+        goal.setStartDate(LocalDate.parse(rs.getString("start_date")));
+        goal.setDeadline(LocalDate.parse(rs.getString("deadline")));
+        String createdAt = rs.getString("created_at");
+        goal.setCreatedAt(createdAt != null ? LocalDateTime.parse(createdAt.replace(' ', 'T')) : null);
 
         return goal;
     }

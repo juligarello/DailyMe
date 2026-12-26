@@ -5,7 +5,6 @@ import core.repository.TaskCompletionLogRepository;
 import infrastructure.config.DatabaseConnection;
 
 import java.sql.Connection;
-import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -16,15 +15,15 @@ import java.util.List;
 public class JdbcTaskCompletionLogRepository implements TaskCompletionLogRepository {
 
     public void markCompleted(Long taskId, LocalDate date) {
-        String sql = "INSERT IGNORE INTO task_completion_log (task_id, completed_on) VALUES (?, ?)";
+        String sql = "INSERT INTO task_completion_log (task_id, completed_on) VALUES (?, ?) ON CONFLICT (task_id, completed_on) DO NOTHING";
 
         try(Connection conn = DatabaseConnection.getConnection();
             PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setLong(1, taskId);
-            stmt.setDate(2, Date.valueOf(date));
+            stmt.setString(2, date.toString());
             stmt.executeUpdate();
         } catch(SQLException e) {
-            throw new PersistenceException("Error marcando completada la tarea id=" + taskId + " en " + date, e);
+            throw new PersistenceException("Error marking task as completed with id=" + taskId + " en " + date, e);
         }
     }
 
@@ -34,10 +33,10 @@ public class JdbcTaskCompletionLogRepository implements TaskCompletionLogReposit
         try(Connection conn = DatabaseConnection.getConnection();
             PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setLong(1, taskId);
-            stmt.setDate(2, Date.valueOf(date));
+            stmt.setString(2, date.toString());
             stmt.executeUpdate();
         } catch(SQLException e) {
-            throw new PersistenceException("Error desmarcando la tarea id=" + taskId + " en " + date, e);
+            throw new PersistenceException("Error unmarking task as completed with id=" + taskId + " en " + date, e);
         }
     }
 
@@ -51,12 +50,12 @@ public class JdbcTaskCompletionLogRepository implements TaskCompletionLogReposit
 
             try(ResultSet rs = stmt.executeQuery()) {
                 while(rs.next())
-                    dates.add(rs.getDate("completed_on").toLocalDate());
+                    dates.add(LocalDate.parse(rs.getString("completed_on")));
             }
 
             return dates;
         } catch(SQLException e) {
-            throw new PersistenceException("Error consultando historial de la tarea id=" + taskId, e);
+            throw new PersistenceException("Error retrieving task history with id=" + taskId, e);
         }
     }
 }

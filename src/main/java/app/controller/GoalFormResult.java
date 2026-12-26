@@ -1,4 +1,4 @@
-package app.view.components.goal;
+package app.controller;
 
 import java.time.LocalDate;
 import java.util.Set;

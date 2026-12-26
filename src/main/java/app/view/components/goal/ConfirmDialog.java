@@ -1,5 +1,7 @@
 package app.view.components.goal;
 
+import app.view.components.window.DialogUtil;
+
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;

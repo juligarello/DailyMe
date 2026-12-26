@@ -8,7 +8,7 @@
   <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white">
   <img alt="Java" src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white">
   <img alt="JavaFX" src="https://img.shields.io/badge/JavaFX-FF0000?style=for-the-badge&logo=java&logoColor=white">
-  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white">
+  <img alt="SQLite" src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white">
   <img alt="Maven" src="https://img.shields.io/badge/Apache_Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white">
 </p>
 
@@ -34,6 +34,17 @@ DailyMe aims to provide a simple tool to:
 # Preview
 
 In progress.
+
+# Getting started
+
+Requirements: **JDK 21+** and **Maven 3.9+**. No database server or credentials are needed.
+
+```bash
+git clone https://github.com/juligarello/DailyMe
+cd dailyMe
+mvn verify      # checks the tools, downloads dependencies and runs the tests
+mvn javafx:run  # starts the app and creates the database on first launch
+```
 
 # Version 1.13
 

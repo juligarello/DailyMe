@@ -1,5 +1,7 @@
 package app.view.components.goal;
 
+import app.controller.GoalFormResult;
+import app.view.components.window.DialogUtil;
 import core.model.Task;
 
 import java.time.LocalDate;

@@ -1,42 +1,39 @@
 package infrastructure.persistence;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
 import core.exception.PersistenceException;
 import core.model.Milestone;
 import core.repository.MilestoneRepository;
 import infrastructure.config.DatabaseConnection;
 
-import java.sql.Connection;
-import java.sql.Date;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
-import java.sql.Timestamp;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-
 public class JdbcMilestoneRepository implements MilestoneRepository {
 
     public Milestone insert(Milestone milestone) {
-        String sql = "INSERT INTO milestone (title, description, event_date) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO milestone (title, description, event_date) VALUES (?, ?, ?) RETURNING id";
 
         try(Connection conn = DatabaseConnection.getConnection();
-            PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, milestone.getTitle());
             stmt.setString(2, milestone.getDescription());
-            stmt.setDate(3, Date.valueOf(milestone.getEventDate()));
-            stmt.executeUpdate();
+            stmt.setString(3, milestone.getEventDate().toString());
 
-            try(ResultSet keys = stmt.getGeneratedKeys()) {
+            try(ResultSet keys = stmt.executeQuery()) {
                 if(keys.next())
                     milestone.setId(keys.getLong(1));
             }
 
             return milestone;
         } catch(SQLException e) {
-            throw new PersistenceException("Error insertando el hito: " + milestone.getTitle(), e);
+            throw new PersistenceException("Error inserting the milestone: " + milestone.getTitle(), e);
         }
     }
 
@@ -47,11 +44,11 @@ public class JdbcMilestoneRepository implements MilestoneRepository {
             PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, milestone.getTitle());
             stmt.setString(2, milestone.getDescription());
-            stmt.setDate(3, Date.valueOf(milestone.getEventDate()));
+            stmt.setString(3, milestone.getEventDate().toString());
             stmt.setLong(4, milestone.getId());
             stmt.executeUpdate();
         } catch(SQLException e) {
-            throw new PersistenceException("Error actualizando el hito id=" + milestone.getId(), e);
+            throw new PersistenceException("Error updating the milestone with id=" + milestone.getId(), e);
         }
     }
 
@@ -63,7 +60,7 @@ public class JdbcMilestoneRepository implements MilestoneRepository {
             stmt.setLong(1, id);
             stmt.executeUpdate();
         } catch(SQLException e) {
-            throw new PersistenceException("Error eliminando el hito id=" + id, e);
+            throw new PersistenceException("Error deleting milestone with id=" + id, e);
         }
     }
 
@@ -78,7 +75,7 @@ public class JdbcMilestoneRepository implements MilestoneRepository {
                 return rs.next() ? Optional.of(mapRow(rs)) : Optional.empty();
             }
         } catch(SQLException e) {
-            throw new PersistenceException("Error buscando el hito id=" + id, e);
+            throw new PersistenceException("Error searching for milestone with id=" + id, e);
         }
     }
 
@@ -92,7 +89,7 @@ public class JdbcMilestoneRepository implements MilestoneRepository {
         List<Milestone> milestones = new ArrayList<>();
         try(Connection conn = DatabaseConnection.getConnection();
             PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setDate(1, Date.valueOf(LocalDate.now()));
+            stmt.setString(1, LocalDate.now().toString());
 
             try(ResultSet rs = stmt.executeQuery()) {
                 while(rs.next())
@@ -101,7 +98,7 @@ public class JdbcMilestoneRepository implements MilestoneRepository {
 
             return milestones;
         } catch(SQLException e) {
-            throw new PersistenceException("Error consultando próximos hitos", e);
+            throw new PersistenceException("Error while querying upcoming milestones", e);
         }
     }
 
@@ -116,7 +113,7 @@ public class JdbcMilestoneRepository implements MilestoneRepository {
 
             return milestones;
         } catch(SQLException e) {
-            throw new PersistenceException("Error consultando hitos", e);
+            throw new PersistenceException("Error querying milestones", e);
         }
     }
 
@@ -126,9 +123,9 @@ public class JdbcMilestoneRepository implements MilestoneRepository {
         milestone.setId(rs.getLong("id"));
         milestone.setTitle(rs.getString("title"));
         milestone.setDescription(rs.getString("description"));
-        milestone.setEventDate(rs.getDate("event_date").toLocalDate());
-        Timestamp createdAt = rs.getTimestamp("created_at");
-        milestone.setCreatedAt(createdAt != null ? createdAt.toLocalDateTime() : null);
+        milestone.setEventDate(LocalDate.parse(rs.getString("event_date")));
+        String createdAt = rs.getString("created_at");
+        milestone.setCreatedAt(createdAt != null ? LocalDateTime.parse(createdAt.replace(' ', 'T')) : null);
 
         return milestone;
     }

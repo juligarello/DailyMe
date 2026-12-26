@@ -6,11 +6,14 @@ target/
 .settings/
 
 # Desarrollo de la app
-dev/
+src/main/java/app/dev/
 
 # Credenciales locales
 src/main/resources/config/db.properties.local
 src/main/resources/config/db.properties
+
+# Bases de datos locales
+*.db
 
 # Sistema operativo
 .DS_Store

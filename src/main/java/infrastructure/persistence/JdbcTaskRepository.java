@@ -9,8 +9,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -18,23 +17,22 @@ import java.util.Optional;
 public class JdbcTaskRepository implements TaskRepository {
 
     public Task insert(Task task) {
-        String sql = "INSERT INTO task (name, goal_id, active) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO task (name, goal_id, active) VALUES (?, ?, ?) RETURNING id";
 
         try(Connection conn = DatabaseConnection.getConnection();
-            PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, task.getName());
             setNullableLong(stmt, 2, task.getGoalId());
             stmt.setBoolean(3, task.isActive());
-            stmt.executeUpdate();
 
-            try(ResultSet keys = stmt.getGeneratedKeys()) {
+            try(ResultSet keys = stmt.executeQuery()) {
                 if(keys.next())
                     task.setId(keys.getLong(1));
             }
 
             return task;
         } catch(SQLException e) {
-            throw new PersistenceException("Error insertando la tarea: " + task.getName(), e);
+            throw new PersistenceException("Error inserting the task: " + task.getName(), e);
         }
     }
 
@@ -49,7 +47,7 @@ public class JdbcTaskRepository implements TaskRepository {
             stmt.setLong(4, task.getId());
             stmt.executeUpdate();
         } catch(SQLException e) {
-            throw new PersistenceException("Error actualizando la tarea id=" + task.getId(), e);
+            throw new PersistenceException("Error updating the task with id=" + task.getId(), e);
         }
     }
 
@@ -61,7 +59,7 @@ public class JdbcTaskRepository implements TaskRepository {
             stmt.setLong(1, id);
             stmt.executeUpdate();
         } catch(SQLException e) {
-            throw new PersistenceException("Error eliminando la tarea id=" + id, e);
+            throw new PersistenceException("Error deleting the task with id=" + id, e);
         }
     }
 
@@ -75,7 +73,7 @@ public class JdbcTaskRepository implements TaskRepository {
                 return rs.next() ? Optional.of(mapRow(rs)) : Optional.empty();
             }
         } catch(SQLException e) {
-            throw new PersistenceException("Error buscando la tarea id=" + id, e);
+            throw new PersistenceException("Error searching for task with id=" + id, e);
         }
     }
 
@@ -107,7 +105,7 @@ public class JdbcTaskRepository implements TaskRepository {
 
             return tasks;
         } catch(SQLException e) {
-            throw new PersistenceException("Error consultando tareas", e);
+            throw new PersistenceException("Error querying tasks", e);
         }
     }
 
@@ -119,8 +117,8 @@ public class JdbcTaskRepository implements TaskRepository {
         long goalId = rs.getLong("goal_id");
         task.setGoalId(rs.wasNull() ? null : goalId);
         task.setActive(rs.getBoolean("active"));
-        Timestamp createdAt = rs.getTimestamp("created_at");
-        task.setCreatedAt(createdAt != null ? createdAt.toLocalDateTime() : null);
+        String createdAt = rs.getString("created_at");
+        task.setCreatedAt(createdAt != null ? LocalDateTime.parse(createdAt.replace(' ', 'T')) : null);
 
         return task;
     }
