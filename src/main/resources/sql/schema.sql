@@ -1,4 +1,4 @@
--- Base de datos - DailyMe v.1.0
+-- Base de datos - DailyMe v.1.13
 
 CREATE TABLE IF NOT EXISTS goal (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
