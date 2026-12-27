@@ -2,6 +2,8 @@ package core.repository;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public interface TaskCompletionLogRepository {
 
@@ -10,4 +12,6 @@ public interface TaskCompletionLogRepository {
     void unmarkCompleted(Long taskId, LocalDate date);
 
     List<LocalDate> findCompletionDates(Long taskId);
+
+    Map<Long, Set<LocalDate>> findAllByTask();
 }

@@ -28,6 +28,25 @@
     -fx-font-size: 12px;
 }
 
+.app-frame:maximized .tasks-grid-day-header {
+    -fx-content-display: left;
+    -fx-graphic-text-gap: 6;
+    -fx-font-size: 16px;
+}
+
+.tasks-grid-day-header {
+    -fx-content-display: top;
+    -fx-graphic-text-gap: 0;
+}
+
+.tasks-grid-day-header .tasks-grid-weekday {
+    -fx-text-fill: #999999;
+}
+
+.tasks-grid-day-header-today .tasks-grid-weekday {
+    -fx-text-fill: #ffb429;
+}
+
 .tasks-grid-day-header-today {
     -fx-text-fill: #ffb429;
     -fx-font-size: 14px;
@@ -40,6 +59,11 @@
     -fx-text-fill: white;
     -fx-font-family: "Mona Sans Medium";
     -fx-font-size: 16px;
+}
+
+.app-frame:maximized .tasks-grid-task-name {
+    -fx-min-width: 280px;
+    -fx-max-width: 280px;
 }
 
 .tasks-grid-empty-label {
@@ -109,27 +133,22 @@
     -fx-spacing: 12;
 }
 
-.task-list-item-inactive {
-    -fx-opacity: 0.45;
-}
-
 .tasks-side-panel .goals-list-scroll {
     -fx-max-height: 10000;
-}
-
-.goal-list-item.task-list-item {
-    -fx-padding: 10 8 10 12;
-    -fx-spacing: 4;
-}
-
-.app-frame:maximized .tasks-grid-task-name {
-    -fx-min-width: 280px;
-    -fx-max-width: 280px;
 }
 
 .app-frame:maximized .tasks-side-panel {
     -fx-min-width: 400;
     -fx-max-width: 400;
+}
+
+.task-list-item-inactive {
+    -fx-opacity: 0.45;
+}
+
+.goal-list-item.task-list-item {
+    -fx-padding: 10 8 10 12;
+    -fx-spacing: 4;
 }
 
 .task-menu {

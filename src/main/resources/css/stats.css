@@ -1,0 +1,156 @@
+.stats-view {
+    -fx-padding: 25;
+    -fx-spacing: 16;
+}
+
+.app-frame:maximized .stats-view {
+    -fx-padding: 40 60 40 60;
+    -fx-spacing: 28;
+}
+
+.stats-period {
+    -fx-cursor: hand;
+    -fx-background-color: #16161d;
+    -fx-background-radius: 8;
+    -fx-padding: 8 14 8 14;
+    -fx-text-fill: white;
+    -fx-font-family: "Mona Sans Medium";
+    -fx-font-size: 14px;
+}
+
+.stats-period:selected {
+    -fx-background-color: #ffb429;
+    -fx-text-fill: #121218;
+}
+
+.stats-total {
+    -fx-text-fill: white;
+    -fx-font-family: "Mona Sans SemiBold";
+    -fx-font-size: 44px;
+}
+
+.app-frame:maximized .stats-total {
+    -fx-font-size: 72px;
+}
+
+.stats-muted {
+    -fx-text-fill: #999999;
+    -fx-font-family: "Mona Sans Medium";
+    -fx-font-size: 13px;
+}
+
+.app-frame:maximized .stats-muted {
+    -fx-font-size: 16px;
+}
+
+.flame-bar {
+    -fx-min-height: 34;
+    -fx-pref-height: 34;
+    -fx-max-height: 34;
+}
+
+.app-frame:maximized .flame-bar {
+    -fx-min-height: 56;
+    -fx-pref-height: 56;
+    -fx-max-height: 56;
+}
+
+.flame-bar-track {
+    -fx-fill: #2c2c38;
+}
+
+.stats-tooltip {
+    -fx-background-color: #000;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-font-family: "Mona Sans Medium";
+    -fx-font-size: 13px;
+}
+
+.stats-history {
+    -fx-min-height: 0;
+    -fx-spacing: 12;
+}
+
+.stats-history-title {
+    -fx-text-fill: white;
+    -fx-font-family: "Mona Sans SemiBold";
+    -fx-font-size: 16px;
+}
+
+.heat-map {
+    -fx-hgap: 8;
+    -fx-vgap: 8;
+}
+
+.heat-cell {
+    -fx-cursor: hand;
+    -fx-background-color: #23232d;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+    -fx-text-alignment: center;
+    -fx-font-family: "Mona Sans SemiBold";
+    -fx-font-size: 16px;
+}
+
+.app-frame:maximized .heat-cell {
+    -fx-font-size: 22px;
+}
+
+.heat-cell:hover, .heat-cell:focus-visible {
+    -fx-border-color: #ffb429;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+}
+
+.stats-chart .chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.stats-chart .chart-horizontal-grid-lines {
+    -fx-stroke: #2c2c38;
+}
+
+.stats-chart .chart-vertical-grid-lines,
+.stats-chart .chart-alternative-row-fill,
+.stats-chart .chart-horizontal-zero-line,
+.stats-chart .chart-vertical-zero-line {
+    -fx-stroke: transparent;
+    -fx-fill: transparent;
+}
+
+.stats-chart .axis {
+    -fx-tick-label-fill: #999999;
+}
+
+.stats-chart .chart-bar {
+    -fx-bar-fill: #35c46b;
+    -fx-background-radius: 4 4 0 0;
+}
+
+.stats-card {
+    -fx-background-color: #16161d;
+    -fx-background-radius: 12;
+    -fx-padding: 12;
+}
+
+.app-frame:maximized .stats-card {
+    -fx-padding: 22;
+}
+
+.stats-card-name {
+    -fx-font-family: "Mona Sans SemiBold";
+    -fx-font-size: 20px;
+}
+
+.app-frame:maximized .stats-card-name {
+    -fx-font-size: 28px;
+}
+
+.stats-least {
+    -fx-text-fill: #ff7b7b;
+}
+
+.stats-most {
+    -fx-text-fill: #35c46b;
+}

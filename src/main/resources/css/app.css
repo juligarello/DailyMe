@@ -1,20 +1,20 @@
-.app-frame:maximized {
-    -fx-background-radius: 0;
-    -fx-border-width: 0;
-}
-
 .app-frame {
     -fx-background-color: #121218;
     -fx-background-radius: 16px;
 }
 
-.app-frame:maximized .title-bar {
+.app-frame:maximized {
     -fx-background-radius: 0;
+    -fx-border-width: 0;
 }
 
 .title-bar {
     -fx-background-color: black;
     -fx-background-radius: 16 16 0 0;
+}
+
+.app-frame:maximized .title-bar {
+    -fx-background-radius: 0;
 }
 
 .bar-text {
@@ -42,15 +42,15 @@
     -fx-background-color: #c00000;
 }
 
-.app-frame:maximized .sidebar {
-    -fx-background-radius: 0;
-}
-
 .sidebar {
     -fx-background-color: #000;
     -fx-background-radius: 0 0 0 16;
     -fx-border-color: #000;
     -fx-border-width: 1 1 0 0;
+}
+
+.app-frame:maximized .sidebar {
+    -fx-background-radius: 0;
 }
 
 .sidebar-item {

@@ -31,6 +31,7 @@ public class App extends Application {
         "css/calendar.css",
         "css/goal.css",
         "css/task.css",
+        "css/stats.css",
         "css/scroll.css"
     };
 

@@ -3,6 +3,7 @@ package app.view;
 import app.view.components.Titlebar;
 import app.view.components.calendar.CalendarView;
 import app.view.components.sidebar.Sidebar;
+import app.view.components.stats.StatsView;
 import app.view.components.task.TasksView;
 
 import javafx.css.PseudoClass;
@@ -24,6 +25,7 @@ public class MainView {
 
     private final CalendarView calendar;
     private final TasksView tasks;
+    private final StatsView stats;
 
     public MainView(Stage stage) {
         root = new BorderPane();
@@ -38,6 +40,7 @@ public class MainView {
 
         calendar = new CalendarView();
         tasks = new TasksView();
+        stats = new StatsView();
 
         Sidebar sidebar = new Sidebar(this::navegation);
         root.setLeft(sidebar);
@@ -54,9 +57,9 @@ public class MainView {
         switch(sectionId) {
             case "calendar" -> content.setCenter(calendar);
             case "home" -> setLabelContent("0");
-            case "stat" -> setLabelContent("2");
+            case "stat" -> content.setCenter(stats);
             case "task" -> content.setCenter(tasks);
-            case "settings" -> setLabelContent("9");
+            case "settings" -> setLabelContent("in progress...");
             default -> setLabelContent(sectionId);
         }
     }

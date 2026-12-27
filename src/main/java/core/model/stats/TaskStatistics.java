@@ -1,45 +1,17 @@
 package core.model.stats;
 
-import java.time.LocalDate;
+import core.model.Task;
 
-public final class TaskStatistics {
+public record TaskStatistics(Task task, int completedDays, int possibleDays) {
 
-    private final float completionPercentage;
-    private final float monthlyAverage;
-    private final float yearlyAverage;
-    private final LocalDate lastCompletionDate;
-
-    public TaskStatistics(float completionPercentage, float monthlyAverage, float yearlyAverage, LocalDate lastCompletionDate) {
-        this.completionPercentage = completionPercentage;
-        this.monthlyAverage = monthlyAverage;
-        this.yearlyAverage = yearlyAverage;
-        this.lastCompletionDate = lastCompletionDate;
+    public double percentage() {
+        return calculatePercentage(completedDays, possibleDays);
     }
 
-    public float getCompletionPercentage() {
-        return completionPercentage;
-    }
+    public static double calculatePercentage(int completedDays, int possibleDays) {
+        if(possibleDays == 0)
+            return 0;
 
-    public float getMonthlyAverage() {
-        return monthlyAverage;
-    }
-
-    public float getYearlyAverage() {
-        return yearlyAverage;
-    }
-
-    public LocalDate getLastCompletionDate() {
-        return lastCompletionDate;
-    }
-
-    public long daysSinceLastCompletion() {
-        if(lastCompletionDate == null)
-            return -1;
-
-        return java.time.temporal.ChronoUnit.DAYS.between(lastCompletionDate, LocalDate.now());
-    }
-
-    public String toString() {
-        return "TaskStatistics {completion=" + completionPercentage + "%, month=" + monthlyAverage + "%}";
+        return completedDays * 100.0 / possibleDays;
     }
 }

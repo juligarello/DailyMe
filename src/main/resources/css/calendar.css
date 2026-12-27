@@ -50,6 +50,10 @@
     -fx-font-size: 16px;
 }
 
+.app-frame:maximized .calendar-day-number {
+    -fx-font-size: 20px;
+}
+
 .calendar-day-cell {
     -fx-cursor: hand;
     -fx-background-color: #16161d;
@@ -59,6 +63,10 @@
     -fx-max-height: 128;
     -fx-padding: 8;
     -fx-spacing: 4;
+}
+
+.app-frame:maximized .calendar-day-cell {
+    -fx-min-height: 96;
 }
 
 .calendar-day-month {
@@ -87,6 +95,11 @@
     -fx-max-width: 200;
     -fx-padding: 0 0 0 24;
     -fx-spacing: 4;
+}
+
+.app-frame:maximized .calendar-week-panel {
+    -fx-min-width: 300;
+    -fx-max-width: 300;
 }
 
 .calendar-day-cell-outside {

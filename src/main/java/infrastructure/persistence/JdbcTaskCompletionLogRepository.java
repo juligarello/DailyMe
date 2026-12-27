@@ -10,7 +10,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class JdbcTaskCompletionLogRepository implements TaskCompletionLogRepository {
 
@@ -37,6 +41,24 @@ public class JdbcTaskCompletionLogRepository implements TaskCompletionLogReposit
             stmt.executeUpdate();
         } catch(SQLException e) {
             throw new PersistenceException("Error unmarking task as completed with id=" + taskId + " en " + date, e);
+        }
+    }
+
+    public Map<Long, Set<LocalDate>> findAllByTask() {
+        String sql = "SELECT task_id, completed_on FROM task_completion_log";
+
+        Map<Long, Set<LocalDate>> data = new HashMap<>();
+        try(Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) {
+            while(rs.next()) {
+                data.computeIfAbsent(rs.getLong("task_id"), id -> new HashSet<>())
+                        .add(LocalDate.parse(rs.getString("completed_on")));
+            }
+
+            return data;
+        } catch(SQLException e) {
+            throw new PersistenceException("Error retrieving the completion history", e);
         }
     }
 
