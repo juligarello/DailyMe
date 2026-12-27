@@ -1,8 +1,9 @@
 package app.view.components.task;
 
+import app.view.components.Icons;
+
 import java.util.function.Consumer;
 import javafx.geometry.Pos;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 
 /**
@@ -20,9 +21,7 @@ class TaskCompletionCell extends StackPane {
         setAlignment(Pos.CENTER);
         updateStyle();
 
-        Region tick = new Region();
-        tick.getStyleClass().add("task-completion-tick");
-        getChildren().add(tick);
+        getChildren().add(Icons.of("icon-check"));
 
         setOnMouseClicked(e -> onToggle.accept(!this.done));
     }

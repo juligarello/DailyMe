@@ -1,5 +1,6 @@
 package app.view.components.calendar;
 
+import app.view.components.Icons;
 import app.view.components.goal.GoalsPanel;
 
 import java.time.LocalDate;
@@ -61,10 +62,10 @@ public class CalendarView extends ScrollPane {
     }
 
     private Node buildHeader() {
-        Button prevMonth = navegation("‹", "Mes anterior", () -> changeMonth(-1));
-        Button nextMonth = navegation("›", "Mes siguiente", () -> changeMonth(1));
-        Button prevYear = navegation("«", "Año anterior", () -> changeYear(-1));
-        Button nextYear = navegation("»", "Año siguiente", () -> changeYear(1));
+        Button prevMonth = navegation("icon-prev-month", "Mes anterior", () -> changeMonth(-1));
+        Button nextMonth = navegation("icon-next-month", "Mes siguiente", () -> changeMonth(1));
+        Button prevYear = navegation("icon-prev-year", "Año anterior", () -> changeYear(-1));
+        Button nextYear = navegation("icon-next-year", "Año siguiente", () -> changeYear(1));
 
         monthLabel.getStyleClass().add("calendar-month-label");
         yearLabel.getStyleClass().add("calendar-year-label");
@@ -180,8 +181,9 @@ public class CalendarView extends ScrollPane {
         render();
     }
 
-    private Button navegation(String symbol, String accessibleText, Runnable action) {
-        Button button = new Button(symbol);
+    private Button navegation(String icon, String accessibleText, Runnable action) {
+        Button button = new Button();
+        button.setGraphic(Icons.of(icon));
         button.getStyleClass().add("calendar-nav-button");
         button.setOnAction(e -> action.run());
         button.setAccessibleText(accessibleText);

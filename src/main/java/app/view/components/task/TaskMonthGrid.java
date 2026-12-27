@@ -1,6 +1,7 @@
 package app.view.components.task;
 
 import app.controller.TaskController;
+import app.view.MainWindow;
 import app.view.components.window.AlertUtil;
 import core.model.Task;
 
@@ -34,12 +35,15 @@ public class TaskMonthGrid extends ScrollPane {
     private static final Locale LOCALE = Locale.ENGLISH;
     private static final int RANGE_DAYS = 3;
     private static final double ROW_HEIGHT = 64;
+    private static final double NAME_WIDTH = 150;
+    private static final double NAME_WIDTH_MAXIMIZED = 280;
 
     private final TaskController controller;
 
     private final Label monthLabel = new Label();
     private final Label emptyLabel = new Label();
     private final GridPane grid = new GridPane();
+    private final ColumnConstraints nameColumn = new ColumnConstraints();
     private final VBox content = new VBox(16);
     private final Map<Long, Set<LocalDate>> completionsByTaskId = new HashMap<>();
 
@@ -54,7 +58,7 @@ public class TaskMonthGrid extends ScrollPane {
         setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         setMinWidth(0);
 
-        ColumnConstraints nameColumn = new ColumnConstraints(150);
+        resizeNameColumn();
         grid.getColumnConstraints().add(nameColumn);
         for(int i = 0; i < RANGE_DAYS * 2 + 1; i++) {
             ColumnConstraints day = new ColumnConstraints();
@@ -74,7 +78,19 @@ public class TaskMonthGrid extends ScrollPane {
                 setTasks(tasks);
         });
 
+        MainWindow.maximizedProperty().addListener((obs, was, is) -> {
+            resizeNameColumn();
+            render();
+        });
+
         render();
+    }
+
+    private void resizeNameColumn() {
+        double width = MainWindow.isMaximized() ? NAME_WIDTH_MAXIMIZED : NAME_WIDTH;
+        nameColumn.setMinWidth(width);
+        nameColumn.setPrefWidth(width);
+        nameColumn.setMaxWidth(width);
     }
 
     public void setTasks(List<Task> tasks) {
@@ -128,7 +144,7 @@ public class TaskMonthGrid extends ScrollPane {
     }
 
     private Label dayHeader(LocalDate date) {
-        Label label = new Label(date.getDayOfWeek().getDisplayName(TextStyle.SHORT, LOCALE) + "\n" + date.getDayOfMonth());
+        Label label = new Label(date.getDayOfWeek().getDisplayName(TextStyle.SHORT, LOCALE) + (MainWindow.isMaximized() ? " " : "\n") + date.getDayOfMonth());
         label.getStyleClass().add("tasks-grid-day-header");
         label.setAlignment(Pos.CENTER);
 

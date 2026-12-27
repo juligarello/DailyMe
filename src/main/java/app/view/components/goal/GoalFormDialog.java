@@ -1,5 +1,6 @@
 package app.view.components.goal;
 
+import app.view.components.Icons;
 import app.controller.GoalFormResult;
 import app.view.components.window.DialogUtil;
 import core.model.Task;
@@ -23,6 +24,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Modality;
@@ -117,6 +119,7 @@ public final class GoalFormDialog {
 
         Scene scene = new Scene(root);
         scene.setFill(Color.TRANSPARENT);
+        scene.getStylesheets().add(GoalFormDialog.class.getResource("/css/app.css").toExternalForm());
         scene.getStylesheets().add(GoalFormDialog.class.getResource("/css/goal.css").toExternalForm());
         scene.setOnKeyPressed(e -> {
             if(e.getCode() == KeyCode.ESCAPE)
@@ -165,6 +168,12 @@ public final class GoalFormDialog {
         TaskCheckCell(Set<Long> selectedTaskIds) {
             this.selectedTaskIds = selectedTaskIds;
             checkBox.getStyleClass().add("goal-task-checkbox");
+
+            Region tick = Icons.of("icon-check");
+            tick.visibleProperty().bind(checkBox.selectedProperty());
+            StackPane box = new StackPane(tick);
+            box.getStyleClass().add("goal-task-check");
+            checkBox.setGraphic(box);
             checkBox.setOnAction(e -> {
                 Task task = getItem();
                 if(task == null)

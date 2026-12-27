@@ -1,5 +1,6 @@
 package app.view.components.goal;
 
+import app.view.components.Icons;
 import core.model.Goal;
 
 import javafx.geometry.Pos;
@@ -35,12 +36,14 @@ public class GoalListItem extends HBox {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        Button editButton = new Button("✐");
+        Button editButton = new Button();
+        editButton.setGraphic(Icons.of("icon-edit"));
         editButton.getStyleClass().add("goal-icon-button");
         editButton.setAccessibleText("Edit " + goal.getTitle());
         editButton.setOnAction(e -> onEdit.accept(goal));
 
-        Button deleteButton = new Button("🗑");
+        Button deleteButton = new Button();
+        deleteButton.setGraphic(Icons.of("icon-delete"));
         deleteButton.getStyleClass().addAll("goal-icon-button", "goal-icon-button-delete");
         deleteButton.setAccessibleText("Delete " + goal.getTitle());
         deleteButton.setOnAction(e -> onDelete.accept(goal));

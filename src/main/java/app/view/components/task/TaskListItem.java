@@ -1,8 +1,9 @@
 package app.view.components.task;
 
-import java.util.function.Consumer;
-
+import app.view.components.Icons;
 import core.model.Task;
+
+import java.util.function.Consumer;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
@@ -31,28 +32,23 @@ public class TaskListItem extends HBox {
             getStyleClass().add("task-list-item-inactive");
 
         MenuButton menu = new MenuButton();
-        menu.setGraphic(icon("icon-more"));
+        menu.setGraphic(Icons.of("icon-more"));
         menu.getStyleClass().add("task-menu");
         menu.setMinWidth(Region.USE_PREF_SIZE);
         menu.setAccessibleText("Options for " + task.getName());
 
-        MenuItem edit = new MenuItem("Edit", icon("icon-edit"));
+        MenuItem edit = new MenuItem("Edit", Icons.of("icon-edit"));
         edit.setOnAction(e -> onEdit.accept(task));
 
-        MenuItem toggle = new MenuItem(task.isActive() ? "Pause" : "Resume", icon(task.isActive() ? "icon-pause" : "icon-play"));
+        MenuItem toggle = new MenuItem(task.isActive() ? "Pause" : "Resume",
+                Icons.of(task.isActive() ? "icon-pause" : "icon-play"));
         toggle.setOnAction(e -> onToggleActive.accept(task));
 
-        MenuItem delete = new MenuItem("Delete", icon("icon-delete"));
+        MenuItem delete = new MenuItem("Delete", Icons.of("icon-delete"));
         delete.getStyleClass().add("task-menu-delete");
         delete.setOnAction(e -> onDelete.accept(task));
 
         menu.getItems().addAll(edit, toggle, delete);
         getChildren().addAll(name, menu);
-    }
-
-    private static Region icon(String styleClass) {
-        Region icon = new Region();
-        icon.getStyleClass().addAll("task-icon", styleClass);
-        return icon;
     }
 }

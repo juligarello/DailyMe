@@ -60,7 +60,6 @@ public final class TaskFormDialog {
         root.setPadding(new Insets(20));
         root.setPrefWidth(320);
 
-        @SuppressWarnings("unchecked")
         Optional<String>[] result = new Optional[]{Optional.empty()};
 
         cancelButton.setOnAction(e -> dialog.close());
