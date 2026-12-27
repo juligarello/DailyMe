@@ -24,14 +24,14 @@
 }
 
 .bar-button {
-    -fx-text-fill: white;
-    -fx-background-color: transparent;
-    -fx-font-size: 16px;
     -fx-cursor: hand;
+    -fx-background-color: transparent;
     -fx-min-width: 40px;
     -fx-min-height: 40px;
     -fx-max-width: 40px;
     -fx-max-height: 40px;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
 }
 
 .bar-button:hover {
@@ -64,17 +64,17 @@
 }
 
 .sidebar-anchor {
-    -fx-min-width: 75px;
-    -fx-min-height: 75px;
     -fx-border-color: #000;
     -fx-border-width: 0 1 0 0;
+    -fx-min-width: 75px;
+    -fx-min-height: 75px;
 }
 
 .sidebar-icon {
     -fx-min-width: 16px;
     -fx-min-height: 16px;
-    -fx-max-height: 32px;
     -fx-max-width: 32px;
+    -fx-max-height: 32px;
 }
 
 .sidebar-label {
@@ -86,4 +86,102 @@
 .app-content-text {
     -fx-text-fill: white;
     -fx-font-size: 40px;
+}
+
+/* Íconos compartidos */
+
+.app-icon {
+    -fx-background-color: white;
+    -fx-min-width: 14px;
+    -fx-min-height: 14px;
+    -fx-max-width: 14px;
+    -fx-max-height: 14px;
+}
+
+.icon-more {
+    -fx-shape: "M10 4a2 2 0 1 0 4 0a2 2 0 1 0 -4 0 M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0 M10 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0";
+    -fx-min-width: 4px;
+    -fx-min-height: 18px;
+    -fx-max-width: 4px;
+    -fx-max-height: 18px;
+}
+
+.icon-edit {
+    -fx-shape: "M3 17.2V21h3.8L17.8 9.9l-3.7-3.7z M20.7 7c.4-.4.4-1 0-1.4l-2.3-2.3c-.4-.4-1-.4-1.4 0l-1.8 1.8 3.7 3.7z";
+}
+
+.icon-pause {
+    -fx-shape: "M6 5h4v14H6z M14 5h4v14h-4z";
+}
+
+.icon-play {
+    -fx-shape: "M8 5v14l11-7z";
+}
+
+.icon-delete {
+    -fx-shape: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6z M19 4h-3.5l-1-1h-5l-1 1H5v2h14z";
+}
+
+.icon-check {
+    -fx-shape: "M9 16.2 L4.8 12 L3.4 13.4 L9 19 L21 7 L19.6 5.6 Z";
+    -fx-min-width: 14px;
+    -fx-min-height: 11px;
+    -fx-max-width: 14px;
+    -fx-max-height: 11px;
+}
+
+.icon-prev-month {
+    -fx-shape: "M15.4 7.4L14 6l-6 6 6 6 1.4-1.4L10.8 12z";
+    -fx-min-width: 7px;
+    -fx-min-height: 12px;
+    -fx-max-width: 7px;
+    -fx-max-height: 12px;
+}
+
+.icon-next-month {
+    -fx-shape: "M8.6 16.6L10 18l6-6-6-6-1.4 1.4L13.2 12z";
+    -fx-min-width: 7px;
+    -fx-min-height: 12px;
+    -fx-max-width: 7px;
+    -fx-max-height: 12px;
+}
+
+.icon-prev-year {
+    -fx-shape: "M11 7l-1.4-1.4L3.2 12l6.4 6.4L11 17l-5-5z M20 7l-1.4-1.4-6.4 6.4 6.4 6.4L20 17l-5-5z";
+    -fx-min-width: 13px;
+    -fx-min-height: 11px;
+    -fx-max-width: 13px;
+    -fx-max-height: 11px;
+}
+
+.icon-next-year {
+    -fx-shape: "M4 7l1.4-1.4 6.4 6.4-6.4 6.4L4 17l5-5z M13 7l1.4-1.4 6.4 6.4-6.4 6.4L13 17l5-5z";
+    -fx-min-width: 13px;
+    -fx-min-height: 11px;
+    -fx-max-width: 13px;
+    -fx-max-height: 11px;
+}
+
+.icon-minimize {
+    -fx-shape: "M4 11h16v2H4z";
+    -fx-min-width: 12px;
+    -fx-min-height: 2px;
+    -fx-max-width: 12px;
+    -fx-max-height: 2px;
+}
+
+.icon-maximize {
+    -fx-shape: "M3 3h18v18H3z M5 5v14h14V5z";
+    -fx-min-width: 11px;
+    -fx-min-height: 11px;
+    -fx-max-width: 11px;
+    -fx-max-height: 11px;
+}
+
+.icon-close {
+    -fx-shape: "M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z";
+    -fx-min-width: 11px;
+    -fx-min-height: 11px;
+    -fx-max-width: 11px;
+    -fx-max-height: 11px;
 }

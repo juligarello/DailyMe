@@ -8,7 +8,6 @@ import infrastructure.persistence.JdbcTaskCompletionLogRepository;
 import infrastructure.persistence.JdbcTaskRepository;
 
 import java.time.LocalDate;
-import java.time.YearMonth;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -46,12 +45,19 @@ public class TaskController {
         }, onSuccess, onError);
     }
 
+    public void setActive(Task task, boolean active, Runnable onSuccess, Consumer<Throwable> onError) {
+        Background.run(() -> {
+            task.setActive(active);
+            taskRepository.update(task);
+        }, onSuccess, onError);
+    }
+
     public void deleteTask(Task task, Runnable onSuccess, Consumer<Throwable> onError) {
         Background.run(() -> taskRepository.deleteById(task.getId()), onSuccess, onError);
     }
 
-    public void loadCompletions(List<Task> tasks, YearMonth month, Consumer<Map<Long, Set<LocalDate>>> onSuccess, Consumer<Throwable> onError) {
-        Background.supply(() -> fetchCompletions(tasks, month), onSuccess, onError);
+    public void loadCompletions(List<Task> tasks, LocalDate from, LocalDate to, Consumer<Map<Long, Set<LocalDate>>> onSuccess, Consumer<Throwable> onError) {
+        Background.supply(() -> fetchCompletions(tasks, from, to), onSuccess, onError);
     }
 
     public void setCompletion(Long taskId, LocalDate date, boolean completed, Runnable onSuccess, Consumer<Throwable> onError) {
@@ -66,12 +72,12 @@ public class TaskController {
 
 // ------------------------------------------------------------------------------------------------------------------------------------------------------
 
-    private Map<Long, Set<LocalDate>> fetchCompletions(List<Task> tasks, YearMonth month) {
+    private Map<Long, Set<LocalDate>> fetchCompletions(List<Task> tasks, LocalDate from, LocalDate to) {
         Map<Long, Set<LocalDate>> data = new HashMap<>();
 
         for(Task task : tasks) {
             Set<LocalDate> dates = completionRepository.findCompletionDates(task.getId()).stream()
-                    .filter(date -> YearMonth.from(date).equals(month))
+                    .filter(date -> !date.isBefore(from) && !date.isAfter(to))
                     .collect(Collectors.toSet());
 
             data.put(task.getId(), dates);

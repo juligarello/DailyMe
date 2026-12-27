@@ -5,129 +5,150 @@ import app.view.components.window.AlertUtil;
 import core.model.Task;
 
 import java.time.LocalDate;
-import java.time.YearMonth;
 import java.time.format.TextStyle;
+import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.VBox;
 import javafx.stage.Window;
 
+
 /**
- * Grilla mensual de cumplimiento de tasks (vista tipo planilla).
- *
- * No conoce el repositorio: toda la persistencia pasa por TaskController. render() nunca
- * accede a datos, así que es seguro llamarlo tanto desde el hilo de UI como desde un
- * callback del controlador.
+ * Seguimiento de 7 días (hoy y los 3 anteriores y posteriores): una fila por task activa.
+ * No conoce el repositorio: toda la persistencia pasa por TaskController.
  */
 public class TaskMonthGrid extends ScrollPane {
 
     private static final Locale LOCALE = Locale.ENGLISH;
+    private static final int RANGE_DAYS = 3;
+    private static final double ROW_HEIGHT = 64;
 
     private final TaskController controller;
 
+    private final Label monthLabel = new Label();
+    private final Label emptyLabel = new Label();
     private final GridPane grid = new GridPane();
-    private final Label emptyLabel = new Label("You haven't added any tasks yet");
-    private final VBox content = new VBox();
-
-    private final YearMonth displayedMonth = YearMonth.now();
+    private final VBox content = new VBox(16);
     private final Map<Long, Set<LocalDate>> completionsByTaskId = new HashMap<>();
 
     private List<Task> tasks = List.of();
+    private LocalDate today = LocalDate.now();
 
     public TaskMonthGrid(TaskController controller) {
         this.controller = controller;
 
         getStyleClass().add("tasks-grid-scroll");
-        setFitToHeight(true);
-        setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-        setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        setFitToWidth(true);
+        setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        setMinWidth(0);
+
+        ColumnConstraints nameColumn = new ColumnConstraints(150);
+        grid.getColumnConstraints().add(nameColumn);
+        for(int i = 0; i < RANGE_DAYS * 2 + 1; i++) {
+            ColumnConstraints day = new ColumnConstraints();
+            day.setHgrow(Priority.ALWAYS);
+            day.setHalignment(HPos.CENTER);
+            day.setPrefWidth(64);
+            grid.getColumnConstraints().add(day);
+        }
 
         grid.getStyleClass().add("tasks-grid");
+        monthLabel.getStyleClass().add("tasks-grid-month");
         emptyLabel.getStyleClass().add("tasks-grid-empty-label");
-
-        content.getChildren().add(grid);
         setContent(content);
+
+        sceneProperty().addListener((obs, old, scene) -> {
+            if(scene != null && !today.equals(LocalDate.now()))
+                setTasks(tasks);
+        });
 
         render();
     }
 
     public void setTasks(List<Task> tasks) {
         this.tasks = tasks;
+        this.today = LocalDate.now();
 
-        if(tasks.isEmpty()) {
-            completionsByTaskId.clear();
-            render();
-            return;
-        }
-
-        controller.loadCompletions(tasks, displayedMonth,
+        controller.loadCompletions(tasks, today.minusDays(RANGE_DAYS), today.plusDays(RANGE_DAYS),
                 data -> {
                     completionsByTaskId.clear();
                     completionsByTaskId.putAll(data);
                     render();
                 },
-                e -> {
-                    e.printStackTrace();
-                    completionsByTaskId.clear();
-                    render();
-                });
+                e -> AlertUtil.showError(ownerWindow(), "The history could not be loaded", e));
     }
 
     private void render() {
-        grid.getChildren().clear();
-        content.getChildren().setAll(tasks.isEmpty() ? emptyLabel : grid);
+        List<Task> activeTasks = tasks.stream().filter(Task::isActive).toList();
 
-        if(tasks.isEmpty())
+        if(activeTasks.isEmpty()) {
+            emptyLabel.setText(tasks.isEmpty() ? "You haven't added any tasks yet" : "You have no active tasks yet");
+            content.getChildren().setAll(emptyLabel);
             return;
-
-        LocalDate today = LocalDate.now();
-        int daysInMonth = displayedMonth.lengthOfMonth();
-
-        Label corner = new Label(displayedMonth.getMonth().getDisplayName(TextStyle.FULL, LOCALE));
-        corner.getStyleClass().add("tasks-grid-corner");
-        grid.add(corner, 0, 0);
-
-        for(int day = 1; day <= daysInMonth; day++) {
-            LocalDate date = displayedMonth.atDay(day);
-
-            Label dayLabel = new Label(String.valueOf(day));
-            dayLabel.getStyleClass().add("tasks-grid-day-header");
-            if(date.equals(today))
-                dayLabel.getStyleClass().add("tasks-grid-day-header-today");
-            dayLabel.setMaxWidth(Double.MAX_VALUE);
-            dayLabel.setAlignment(Pos.CENTER);
-
-            grid.add(dayLabel, day, 0);
         }
 
-        for(int row = 0; row < tasks.size(); row++) {
-            Task task = tasks.get(row);
+        grid.getChildren().clear();
+        grid.getRowConstraints().clear();
+        monthLabel.setText(today.getMonth().getDisplayName(TextStyle.FULL, LOCALE) + " " + today.getYear());
 
-            Label nameLabel = new Label(task.getName());
-            nameLabel.getStyleClass().add("tasks-grid-task-name");
-            grid.add(nameLabel, 0, row + 1);
+        grid.getRowConstraints().add(new RowConstraints(44));
+        for(int offset = -RANGE_DAYS; offset <= RANGE_DAYS; offset++) {
+            grid.add(dayHeader(today.plusDays(offset)), offset + RANGE_DAYS + 1, 0);
+        }
 
-            Set<LocalDate> completedDates = completionsByTaskId.getOrDefault(task.getId(), Set.of());
+        int row = 1;
+        for(Task task : activeTasks) {
+            grid.getRowConstraints().add(new RowConstraints(ROW_HEIGHT));
 
-            for(int day = 1; day <= daysInMonth; day++) {
-                LocalDate date = displayedMonth.atDay(day);
-                boolean done = completedDates.contains(date);
+            Label name = new Label(task.getName());
+            name.getStyleClass().add("tasks-grid-task-name");
+            grid.add(name, 0, row);
 
-                TaskCompletionCell[] cellHolder = new TaskCompletionCell[1];
-                TaskCompletionCell cell = new TaskCompletionCell(done, newValue -> toggleCompletion(task, date, newValue, cellHolder[0]));
-                cellHolder[0] = cell;
-
-                grid.add(cell, day, row + 1);
+            Set<LocalDate> done = completionsByTaskId.getOrDefault(task.getId(), Set.of());
+            for(int offset = -RANGE_DAYS; offset <= RANGE_DAYS; offset++) {
+                LocalDate date = today.plusDays(offset);
+                grid.add(dayCell(task, date, done.contains(date)), offset + RANGE_DAYS + 1, row);
             }
+            row++;
         }
+
+        content.getChildren().setAll(monthLabel, grid);
+    }
+
+    private Label dayHeader(LocalDate date) {
+        Label label = new Label(date.getDayOfWeek().getDisplayName(TextStyle.SHORT, LOCALE) + "\n" + date.getDayOfMonth());
+        label.getStyleClass().add("tasks-grid-day-header");
+        label.setAlignment(Pos.CENTER);
+
+        if(date.equals(today))
+            label.getStyleClass().add("tasks-grid-day-header-today");
+
+        return label;
+    }
+
+    private TaskCompletionCell dayCell(Task task, LocalDate date, boolean done) {
+        TaskCompletionCell[] holder = new TaskCompletionCell[1];
+        TaskCompletionCell cell = new TaskCompletionCell(done, value -> toggleCompletion(task, date, value, holder[0]));
+        holder[0] = cell;
+
+        if(ChronoUnit.DAYS.between(today, date) == 0)
+            cell.getStyleClass().add("task-completion-cell-today");
+
+        cell.setDisable(date.isAfter(today));
+
+        return cell;
     }
 
     private void toggleCompletion(Task task, LocalDate date, boolean completed, TaskCompletionCell cell) {

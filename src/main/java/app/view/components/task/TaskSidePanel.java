@@ -5,6 +5,7 @@ import app.view.components.goal.ConfirmDialog;
 import app.view.components.window.AlertUtil;
 import core.model.Task;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
 import javafx.geometry.Pos;
@@ -74,6 +75,10 @@ public class TaskSidePanel extends VBox {
                 controller.renameTask(task, name, this::reload, e -> AlertUtil.showError(ownerWindow(), "The task could not be saved", e)));
     }
 
+    private void toggleActive(Task task) {
+        controller.setActive(task, !task.isActive(), this::reload, e -> AlertUtil.showError(ownerWindow(), "The task could not be updated", e));
+    }
+
     private void confirmDelete(Task task) {
         boolean confirmed = ConfirmDialog.show(ownerWindow(), "Delete task",
                 "¿Delete \"" + task.getName() + "\"? Its history of completed days will be lost too.", "Delete");
@@ -91,8 +96,9 @@ public class TaskSidePanel extends VBox {
         if(tasks.isEmpty()) {
             listBox.getChildren().add(emptyLabel);
         }   else    {
-            for(Task task : tasks) {
-                listBox.getChildren().add(new TaskListItem(task, this::openEditDialog, this::confirmDelete));
+            List<Task> sorted = tasks.stream().sorted(Comparator.comparing(Task::isActive).reversed()).toList();
+            for(Task task : sorted) {
+                listBox.getChildren().add(new TaskListItem(task, this::toggleActive, this::openEditDialog, this::confirmDelete));
             }
         }
 

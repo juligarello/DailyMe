@@ -2,7 +2,6 @@ package app;
 
 import java.util.Objects;
 
-import app.dev.CssWatcher;
 import app.view.MainView;
 import infrastructure.config.DatabaseConnection;
 import javafx.application.Application;
@@ -31,6 +30,7 @@ public class App extends Application {
         "css/app.css",
         "css/calendar.css",
         "css/goal.css",
+        "css/task.css",
         "css/scroll.css"
     };
 
@@ -62,7 +62,19 @@ public class App extends Application {
         stage.show();
 
         // Utilizado para motivos de desarrollo
-        CssWatcher.attachIfAvailable(scene, STYLESHEETS);
+        attachDevTools(scene);
+    }
+
+    private void attachDevTools(Scene scene) {
+        try {
+            Class.forName("app.dev.CssWatcher")
+                    .getMethod("attachIfAvailable", Scene.class, String[].class)
+                    .invoke(null, scene, STYLESHEETS);
+        } catch(ClassNotFoundException e) {
+
+        } catch(ReflectiveOperationException e) {
+            e.printStackTrace();
+        }
     }
 
     private void loadFonts() {

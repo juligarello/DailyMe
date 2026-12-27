@@ -1,41 +1,58 @@
 package app.view.components.task;
 
-import core.model.Task;
-
 import java.util.function.Consumer;
+
+import core.model.Task;
 import javafx.geometry.Pos;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuButton;
+import javafx.scene.control.MenuItem;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 
 /**
- * Fila de la lista de tasks
+ * Menú de opciones.
  */
 public class TaskListItem extends HBox {
 
-    public TaskListItem(Task task, Consumer<Task> onEdit, Consumer<Task> onDelete) {
-        getStyleClass().add("goal-list-item");
+    public TaskListItem(Task task, Consumer<Task> onToggleActive, Consumer<Task> onEdit, Consumer<Task> onDelete) {
+        getStyleClass().addAll("goal-list-item", "task-list-item");
         setAlignment(Pos.CENTER_LEFT);
-        setSpacing(12);
+        setSpacing(8);
 
         Label name = new Label(task.getName());
         name.getStyleClass().add("goal-list-item-title");
+        name.setMinWidth(0);
+        name.setWrapText(true);
+        name.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(name, Priority.ALWAYS);
+        if(!task.isActive())
+            getStyleClass().add("task-list-item-inactive");
 
-        Region spacer = new Region();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
+        MenuButton menu = new MenuButton();
+        menu.setGraphic(icon("icon-more"));
+        menu.getStyleClass().add("task-menu");
+        menu.setMinWidth(Region.USE_PREF_SIZE);
+        menu.setAccessibleText("Options for " + task.getName());
 
-        Button editButton = new Button("✐");
-        editButton.getStyleClass().add("goal-icon-button");
-        editButton.setAccessibleText("Edit " + task.getName());
-        editButton.setOnAction(e -> onEdit.accept(task));
+        MenuItem edit = new MenuItem("Edit", icon("icon-edit"));
+        edit.setOnAction(e -> onEdit.accept(task));
 
-        Button deleteButton = new Button("🗑");
-        deleteButton.getStyleClass().addAll("goal-icon-button", "goal-icon-button-delete");
-        deleteButton.setAccessibleText("Delete " + task.getName());
-        deleteButton.setOnAction(e -> onDelete.accept(task));
+        MenuItem toggle = new MenuItem(task.isActive() ? "Pause" : "Resume", icon(task.isActive() ? "icon-pause" : "icon-play"));
+        toggle.setOnAction(e -> onToggleActive.accept(task));
 
-        getChildren().addAll(name, spacer, editButton, deleteButton);
+        MenuItem delete = new MenuItem("Delete", icon("icon-delete"));
+        delete.getStyleClass().add("task-menu-delete");
+        delete.setOnAction(e -> onDelete.accept(task));
+
+        menu.getItems().addAll(edit, toggle, delete);
+        getChildren().addAll(name, menu);
+    }
+
+    private static Region icon(String styleClass) {
+        Region icon = new Region();
+        icon.getStyleClass().addAll("task-icon", styleClass);
+        return icon;
     }
 }
