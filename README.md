@@ -27,7 +27,7 @@ DailyMe aims to provide a simple tool to:
 - Organize daily tasks.
 - Track personal progress.
 - Stay motivated through statistics and completion streaks.
-- Plan future goals and events using a calendar.S
+- Plan future goals and events using a calendar.
 
 # Preview
 
@@ -52,7 +52,7 @@ mvn verify      # checks the tools, downloads dependencies and runs the tests
 mvn javafx:run  # starts the app and creates the database on first launch
 ```
 
-# Version 1.13
+# Version 1.0
 
 - Task Management
 - Statistics
@@ -72,6 +72,7 @@ The following features will be added in future versions:
 - Data export.
 - Personal notes.
 - Interface customization.
+- Notification system.
 
 ---
 
