@@ -28,10 +28,11 @@ public class App extends Application {
     };
     private static final String[] STYLESHEETS = {
         "css/app.css",
+        "css/home.css",
         "css/calendar.css",
         "css/goal.css",
-        "css/task.css",
         "css/stats.css",
+        "css/task.css",
         "css/scroll.css"
     };
 

@@ -38,6 +38,7 @@ DailyMe aims to provide a simple tool to:
   <img src="src/main/resources/images/example-image-1.png" alt="Captura 1" width="24%">
   <img src="src/main/resources/images/example-image-2.png" alt="Captura 2" width="24%">
   <img src="src/main/resources/images/example-image-3.png" alt="Captura 3" width="24%">
+  <img src="src/main/resources/images/example-image-4.png" alt="Captura 4" width="24%">
 </p>
 
 # Getting started

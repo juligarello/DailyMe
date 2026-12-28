@@ -1,0 +1,68 @@
+.home-view {
+    -fx-padding: 25;
+    -fx-spacing: 16;
+}
+
+.app-frame:maximized .home-view {
+    -fx-padding: 40;
+    -fx-spacing: 28;
+}
+
+.home-side {
+    -fx-min-width: 290;
+    -fx-max-width: 290;
+    -fx-spacing: 10;
+}
+
+.app-frame:maximized .home-side {
+    -fx-min-width: 400;
+    -fx-max-width: 400;
+}
+
+.home-title {
+    -fx-text-fill: white;
+    -fx-font-family: "Mona Sans SemiBold";
+    -fx-font-size: 22px;
+}
+
+.app-frame:maximized .home-title {
+    -fx-font-size: 28px;
+}
+
+.home-muted {
+    -fx-text-fill: #999999;
+    -fx-font-family: "Mona Sans Medium";
+    -fx-font-size: 13px;
+}
+
+.app-frame:maximized .home-muted {
+    -fx-font-size: 16px;
+}
+
+.home-scroll,
+.home-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.home-item {
+    -fx-background-color: #16161d;
+    -fx-background-radius: 10;
+    -fx-padding: 12;
+}
+
+.home-item-name {
+    -fx-text-fill: white;
+    -fx-font-family: "Mona Sans Medium";
+    -fx-font-size: 15px;
+}
+
+.app-frame:maximized .home-item-name {
+    -fx-font-size: 20px;
+}
+
+.home-streak {
+    -fx-border-color: #2c2c38;
+    -fx-border-style: dashed;
+    -fx-border-radius: 14;
+}

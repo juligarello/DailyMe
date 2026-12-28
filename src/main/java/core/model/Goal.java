@@ -2,6 +2,7 @@ package core.model;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 
 public class Goal {
@@ -60,6 +61,14 @@ public class Goal {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public boolean isActiveOn(LocalDate date) {
+        return !date.isBefore(startDate) && !date.isAfter(deadline);
+    }
+
+    public long daysLeft(LocalDate date) {
+        return ChronoUnit.DAYS.between(date, deadline);
     }
 
     public boolean equals(Object o) {

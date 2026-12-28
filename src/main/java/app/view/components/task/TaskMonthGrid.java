@@ -69,7 +69,7 @@ public class TaskMonthGrid extends ScrollPane {
         setContent(content);
 
         sceneProperty().addListener((obs, old, scene) -> {
-            if(scene != null && !today.equals(LocalDate.now()))
+            if(scene != null)
                 setTasks(tasks);
         });
 

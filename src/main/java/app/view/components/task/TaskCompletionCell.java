@@ -10,11 +10,11 @@ import javafx.scene.layout.StackPane;
  * Casilla de verificación de una task para un día puntual del mes.
  * El click propone el nuevo estado; quien la crea decide si confirmarlo (ver setDone).
  */
-class TaskCompletionCell extends StackPane {
+public class TaskCompletionCell extends StackPane {
 
     private boolean done;
 
-    TaskCompletionCell(boolean done, Consumer<Boolean> onToggle) {
+    public TaskCompletionCell(boolean done, Consumer<Boolean> onToggle) {
         this.done = done;
 
         getStyleClass().add("task-completion-cell");
@@ -26,7 +26,7 @@ class TaskCompletionCell extends StackPane {
         setOnMouseClicked(e -> onToggle.accept(!this.done));
     }
 
-    void setDone(boolean done) {
+    public void setDone(boolean done) {
         this.done = done;
         updateStyle();
     }
